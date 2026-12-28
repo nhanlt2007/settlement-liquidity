@@ -67,7 +67,7 @@ def aggregate(rows,methods,cfg):
         windows[name] = [summarize(series[i:i+cfg["window"]],small)
                          for i in range(0,len(series),cfg["window"])]
         paired[name] = np.array([r["regret"] for r in series])
-        summary[name]["failed_windows"] = sum(v["violation"]>=cfg["alpha"] for v in windows[name])
+        summary[name]["failed_windows"] = int(sum(v["violation"]>=cfg["alpha"] for v in windows[name]))
         summary[name]["max_window"] = max(v["violation"] for v in windows[name])
         summary[name]["guard_days"] = sum(r["guard_active"] for r in series)
         summary[name]["bias"] = np.mean([r["point"]-r["y"] for r in series])
