@@ -1,10 +1,20 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V3 — Kiểm định kết hợp V2 và ROLL
+
+[Đọc báo cáo V3](v3/README.md) · [Tải dashboard ngoại tuyến](v3/results/test/comparison.html) · [Bảng kết quả](v3/results/test/summary.csv)
+
+BLEND có regret thấp nhất trong các phương pháp giữ tỷ lệ thiếu vốn dưới 5% ở mọi cửa sổ trên 10 chuỗi mô phỏng mới. Regret giảm 8,20% so với ROLL cũ nhưng cao hơn MSE gốc 17,09%. Chưa phương án nào đạt đồng thời cả hai mục tiêu. Khi cùng dùng bộ bảo vệ mới, BLEND có regret thấp hơn 0,97% so với phiên bản thay V2 bằng MSE2.
+
+Để chạy lại V3, cài môi trường theo hướng dẫn ở cuối trang rồi chạy `PYTHON="$PWD/.venv/bin/python" sh v3/run.sh reruns/v3`. Các kết quả phía dưới thuộc đợt nghiên cứu V2 trước đó, dùng các seed khác.
+
+## V2 — Kết quả trước khi kết hợp
+
 [So sánh các chính sách](results.html) · [Giao thức kiểm định](PROTOCOL.md) · [Dữ liệu và giả định](DATA.md) · [Kết quả ngoài mẫu](holdout.csv)
 
 Tải dự án và mở **results.html** trực tiếp trong trình duyệt. Trang này chạy ngoại tuyến. Hai bảng chi tiết trong [confirmation](confirmation/dashboard.html) và [development](development/dashboard.html) hiển thị 11 mô hình chính, đối soát và chi phí theo ngày. Hai phương án trượt bổ sung nằm trong bảng so sánh và các tệp rolling.csv, rolling.json. Tất cả dữ liệu là mô phỏng. Không có lệnh giao dịch tiền thật.
 
-## Kết luận
+### Kết luận V2
 
 V2 giảm regret trung bình trên các chuỗi mô phỏng độc lập so với SPO+ và MSE ban đầu. V2 vẫn có những cửa sổ vượt ngưỡng. Nếu ưu tiên giữ tỷ lệ thiếu vốn dưới 5% ở từng cửa sổ 30 ngày, **ROLL** là phương án thử nghiệm đạt yêu cầu đó trên năm chuỗi bổ sung. Chi phí giữ vốn tăng đáng kể. Chưa có bằng chứng rằng riêng SPO+ mang lại lợi thế ổn định khi giữ nguyên mô hình và cách hiệu chuẩn.
 

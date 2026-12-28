@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dự phòng thanh khoản | Kiểm định V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#17313e;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103541;color:white}main,header div{max-width:1170px;padding:26px;margin:auto}h1{font-size:clamp(24px,4vw,34px);line-height:1.25;letter-spacing:-.75px;margin:10px 0}h2{font-size:18px;margin:0 0 8px}p{margin:7px 0}header small{color:#9ce0d5;letter-spacing:1.6px;font-weight:700}header p{color:#dce9eb;margin-bottom:0}section,article{background:white;border-radius:10px;padding:20px;border:1px solid #dce4e7;min-width:0}section{margin-bottom:16px}.grid,nav,.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cards{grid-template-columns:repeat(3,1fr);margin:16px 0}small,.sub,label{font-size:13px;color:#526971}strong{display:block;font-size:28px;font-weight:650;letter-spacing:-.6px;color:#056e61}.bad{color:#b24522}.ok{color:#067566}
+select{background:white;color:inherit;font-size:15px;font-weight:600;width:100%;padding:11px 10px;border:1px solid #aec2c6;border-radius:7px;margin-top:4px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{text-align:right;padding:8px 9px;border-bottom:1px solid #dce4e7}td:first-child,th:first-child{text-align:left}th{background:#f0f5f6;color:#48616a}.hl{background:#e3f5f1}button{padding:0;background:transparent;border:none;font:inherit;font-weight:650;cursor:pointer;color:#115f78;text-decoration:underline;text-underline-offset:3px}.bar{display:grid;grid-template-columns:54px 1fr 88px;gap:8px;align-items:center;margin-top:7px;font-size:13px}.bar span:last-child{text-align:right}.track{height:9px;background:#edf3f3;border-radius:4px}.fill{height:100%;border-radius:4px}aside{margin-bottom:16px;border-left:4px solid #cc8f3e;background:#fff5e5;padding:14px 18px}input{width:100%;accent-color:#11776c}#matrix{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;margin:10px 0}#matrix i{height:13px;border-radius:2px;cursor:pointer}#matrix i.selected{outline:2px solid #133749;outline-offset:0}footer{color:#536774;font-size:13px}
+@media(max-width:740px){main,header div,article,section{padding:14px}.grid,.cards,nav{grid-template-columns:1fr;gap:8px}.cards{margin:12px 0}strong{font-size:24px}}
+</style>
+<header><div><small>V3 &nbsp; / &nbsp; 10 CHUỖI MÔ PHỎNG MỚI</small><h1>Regret và số ngày thiếu vốn trong 30 ngày</h1><p>2.400 ngày kiểm định, 2.110 cửa sổ trượt. Mỗi cửa sổ được phép thiếu vốn tối đa một ngày để giữ tỷ lệ dưới 5%.</p></div></header>
+<main>
+<nav><label>Phương pháp<select id="method"></select></label><label>So sánh regret với<select id="ref"></select></label></nav>
+<div id="cards" class="cards"></div><aside id="note"></aside>
+<div class="grid"><section><h2>Regret trung bình theo từng chuỗi</h2><p class="sub">Chênh lệch âm có lợi cho phương pháp đang xem.</p><div id="differences"></div><p id="interval" class="sub"></p></section>
+<section><h2>Kiểm tra từng cửa sổ trượt</h2><label>Chọn chuỗi mô phỏng<select id="seed"></select></label><div id="matrix"></div><p class="sub">Mỗi ô là một cửa sổ. Xanh nhạt là 0 ngày thiếu, xanh đậm là 1 ngày, cam là từ 2 ngày. Đọc từ trái sang phải, từ trên xuống dưới.</p><input id="offset" type="range" aria-label="Cửa sổ" min="0" max="210" value="0"><p id="detail"></p><p id="short" class="sub"></p></section></div>
+<section><h2>So sánh cả 10 phương pháp</h2><div class="scroll" id="table"></div><p class="sub">Bấm mã để xem chi tiết. Chi phí được tính theo quy ước mô phỏng. Cột cao nhất đo tỷ lệ thiếu vốn lớn nhất trong một cửa sổ 30 ngày. Cột đạt cả hai luôn so sánh với MSE gốc.</p></section>
+<section><h2>Cách đọc các đối chứng</h2><p><b>BLEND</b> kết hợp dự báo V2 và dòng tiền theo chu kỳ tuần. Nếu đã thiếu vốn trong 29 ngày trước, mô hình tăng dự phòng. <b>MATCHED</b> giữ nguyên các quy tắc này và thay dự báo V2 bằng MSE2.</p><p><b>FRONTIER</b> chọn cấu hình có regret thấp nhất trong số các cấu hình đạt mọi cửa sổ ở tập phát triển. <b>ECON</b> chỉ tối thiểu hóa regret trên tập đó. MSE_ROLL và MSE2_ROLL dùng bộ đệm ROLL gốc.</p></section>
+<footer>Khoảng 95% lấy mẫu lại theo cặp trên 10 chuỗi, 10.000 lượt. Các cửa sổ chồng lấn không độc lập. Kết quả chỉ áp dụng cho kịch bản chuẩn mô phỏng, chưa xác nhận bằng dữ liệu thực.</footer>
+</main><script>
+const [T,P,S,D]=/*DATA*/, $=s=>document.getElementById(s),fmt=(x,d=4)=>(+x).toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d}),pc=x=>fmt(x*100,2)+"%",sig=x=>(x>0?"+":"")+fmt(x);
+const names={BLEND:"V2 và dự phòng trượt",MSE:"MSE gốc",MSE2:"MSE cải tiến",MATCHED:"MSE2 cùng bộ bảo vệ",ROLL:"V2 với ROLL gốc",V2:"V2 gốc",MSE_ROLL:"MSE với ROLL",MSE2_ROLL:"MSE2 với ROLL",FRONTIER:"Đạt trên tập phát triển",ECON:"Ưu tiên regret"};
+const list=Object.keys(names), seeds=Object.keys(D.BLEND);
+for(let id of ["method","ref"])for(let m of list)$(id).add(new Option(m+" · "+names[m],m));
+$("ref").value="MSE";
+function detail(){let m=$("method").value,s=$("seed").value,data=D[m][s],i=+$("offset").value;
+let wins=Array.from({length:211},(_,j)=>data.slice(j,j+30).reduce((z,a)=>z+a[3],0));
+$("matrix").innerHTML=wins.map((c,j)=>'<i data-j="'+j+'" class="'+(j===i?'selected':'')+'" title="'+data[j][0]+' · '+c+' ngày thiếu" style="background:'+(c>=2?"#d66a3b":c?"#0e8277":"#bee1d8")+'"></i>').join("");
+$("detail").textContent=data[i][0]+" đến "+data[i+29][0]+" · "+wins[i]+"/30 ngày thiếu vốn ("+pc(wins[i]/30)+")";
+let misses=data.slice(i,i+30).filter(a=>a[3]);
+$("short").textContent=misses.length?misses.map(r=>r[0]+" thiếu "+fmt(r[1]-r[2],2)+" triệu đồng").join(" · "):"Dự phòng đủ trong cả 30 ngày."}
+function choose(){let s=D[$("method").value][$("seed").value];let totals=Array.from({length:211},(_,i)=>s.slice(i,i+30).reduce((v,a)=>v+a[3],0));$("offset").value=totals.indexOf(Math.max(...totals));detail()}
+function render(){let m=$("method").value,ref=$("ref").value;if(m===ref){ref=m==="MSE"?"BLEND":"MSE";$("ref").value=ref}
+let r=T.find(x=>x.method===m),p=P.find(x=>x.method===m&&x.reference===ref),old=$("seed").value;
+let rows=S.filter(x=>x.method===m);$("seed").replaceChildren();for(let x of rows)$("seed").add(new Option(x.seed+" · "+x.failed+" cửa sổ không đạt",x.seed));if(old)$("seed").value=old;
+$("cards").innerHTML=[["Regret trung bình",fmt(r.regret),fmt(p.percent,2)+"% so với "+ref,p.delta>0],["Cửa sổ đạt",fmt(r.pass_windows,0)+" / 2.110",r.failed+" cửa sổ không đạt",+r.failed>0],["Cao nhất trong 30 ngày",pc(r.worst/30),r.misses+" ngày thiếu trên 2.400 ngày",r.worst>1]].map(([a,b,c,w])=>'<article>'+a+'<strong class="'+(w?'bad':'ok')+'">'+b+'</strong><small>'+c+'</small></article>').join("");
+$("note").textContent=m+" có regret thấp hơn "+ref+" trên "+p.wins+"/10 chuỗi. "+(+r.failed?"Chưa đạt ngưỡng rủi ro ở mọi cửa sổ.":"Đạt ngưỡng rủi ro ở mọi cửa sổ đã kiểm tra.")+" "+(+r.joint_pass?"Đạt cả hai tiêu chí so với MSE gốc.":"Chưa đạt đồng thời cả hai tiêu chí so với MSE gốc.");
+let diff=rows.map(x=>[x.seed,x.regret-S.find(y=>y.method===ref&&y.seed===x.seed).regret]),max=Math.max(...diff.map(a=>Math.abs(a[1])),.00001);
+$("differences").innerHTML=diff.map(([s,d])=>'<div class="bar"><button data-seed="'+s+'">'+s+'</button><div class="track"><div class="fill" style="width:'+Math.abs(d)/max*100+'%;background:'+(d>0?'#bf552f':'#047768')+'"></div></div><span>'+sig(d)+'</span></div>').join("");
+$("interval").textContent="Chênh lệch trung bình "+sig(p.delta)+", khoảng 95% từ "+sig(p.lower)+" đến "+sig(p.upper)+".";
+$("table").innerHTML='<table><thead><tr>'+["Phương pháp","Regret TB","Chi phí TB","Thiếu vốn","Cửa sổ lỗi","Cao nhất","Đạt cả hai"].map(x=>"<th>"+x+"</th>").join("")+'</tr></thead><tbody>'+list.map(k=>{let v=T.find(x=>x.method===k);return '<tr class="'+(k===m?'hl':'')+'"><td><button data-id="'+k+'">'+k+'</button></td><td>'+fmt(v.regret)+'</td><td>'+fmt(v.cost,2)+'</td><td>'+pc(v.misses/v.days)+'</td><td>'+v.failed+'</td><td class="'+(+v.failed?'bad':'ok')+'">'+pc(v.worst/30)+'</td><td>'+(+v.joint_pass?'Có':'Chưa')+'</td></tr>'}).join("")+'</tbody></table>';choose()}
+$("matrix").onclick=e=>{if(e.target.dataset.j!=null){$("offset").value=e.target.dataset.j;detail()}};
+$("differences").onclick=e=>{if(e.target.dataset.seed){$("seed").value=e.target.dataset.seed;choose()}};
+$("table").onclick=e=>{if(e.target.dataset.id){$("method").value=e.target.dataset.id;render()}};
+$("seed").onchange=choose;$("offset").oninput=detail;$("method").onchange=render;$("ref").onchange=()=>{if($("method").value===$("ref").value)$("method").value=$("ref").value==="BLEND"?"MSE":"BLEND";render()};render()
+</script></html>

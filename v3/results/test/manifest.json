@@ -1,0 +1,101 @@
+{
+  "seeds": [
+    44001,
+    44002,
+    44003,
+    44004,
+    44005,
+    44006,
+    44007,
+    44008,
+    44009,
+    44010
+  ],
+  "cfg": {
+    "seed": 20261228,
+    "days": 720,
+    "transactions_per_day": 96,
+    "test_days": 240,
+    "window": 30,
+    "calibration": 120,
+    "alpha": 0.05,
+    "gamma": 0.01,
+    "min_conf": 0.9,
+    "tolerance_vnd": 1,
+    "budget_million": 65,
+    "step_million": 1,
+    "holding": 1,
+    "shortage": 12,
+    "epochs": 110,
+    "anchor": 0.1,
+    "bootstrap": 2000,
+    "block": 7,
+    "spo_weight": 0.1,
+    "power": 0,
+    "initial_alpha": 0.045,
+    "after_miss": 0.03,
+    "release": 0.03,
+    "shrink": 0.5,
+    "guard_sd": 3.25
+  },
+  "policies": {
+    "BLEND": {
+      "weight": 0.2,
+      "base": 2.2,
+      "guard": 3.75,
+      "tilt": 0.0,
+      "regret": 1.5582144560008364,
+      "cost": 33.49752757555555,
+      "misses": 38,
+      "failed": 0,
+      "worst": 1
+    },
+    "FRONTIER": {
+      "weight": 0.2,
+      "base": 2.35,
+      "guard": 3.25,
+      "tilt": 0.3,
+      "regret": 1.4630049623490438,
+      "cost": 32.89638651888889,
+      "misses": 36,
+      "failed": 0,
+      "worst": 1
+    },
+    "ECON": {
+      "weight": 0.2,
+      "base": 1.45,
+      "guard": 1.9,
+      "tilt": 0.3,
+      "regret": 1.1671191985182259,
+      "cost": 30.142573646666666,
+      "misses": 176,
+      "failed": 1230,
+      "worst": 6
+    },
+    "MATCHED": {
+      "weight": 0.2,
+      "base": 2.2,
+      "guard": 3.75,
+      "tilt": 0.0,
+      "regret": 1.5582144560008364,
+      "cost": 33.49752757555555,
+      "misses": 38,
+      "failed": 0,
+      "worst": 1
+    }
+  },
+  "commit": "bd62223954084a67472b3f8682020ceaa8c4396d",
+  "source": "synthetic",
+  "sha256": {
+    "v3/results/frozen.json": "57b609bd52488b9aed5d2174bad27b236bacd1cc51a7dbf61dab5131208d0802",
+    "settings.json": "0e37d10352c3f41a7433f4ad20bf91c1497eec99cfa6cc265e2b42f6790d49e0",
+    "ledger.py": "1243a2e7e842f5de47f4ccd2f78b0e37767c5b8a9ecf2de22f7d05c939a16e57",
+    "schema.sql": "1ebd639152b3d967ec1528d087f68563b771624618de67aa5e3085b2bf89b88d",
+    "policy.py": "82e844cd48f17c885811919de9f227d2b7c4db05664e6a3b52f06d938324cd81",
+    "adaptive.py": "2a1cc623c6dae06ce0469e2b331f32abd64cc495b2f99a88d17575669f3f11b2",
+    "checks/rolling.py": "36a0eb58fdb280c9cbc76fd512bedd27b96b747d26619f1dcc31b1770654a922",
+    "v3/paths.py": "32c53984e37aa74b8c89d9f2f7c780fa82f5549a05ca293d0708a6e309624553",
+    "v3/blend.py": "d711cc21a732499bf0628a3effeba45b789c766f87879a12cbffc2e6b4908901",
+    "v3/validate.py": "bdb03c49f719edf43e32856b28da70e9ed7a7a4b3bd30c350b84003b271956c3"
+  }
+}
