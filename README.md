@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V13 — Tối đa 12 đơn báo trước
+
+[Báo cáo V13](v13/README.md) · [Kết quả tám kịch bản](v13/results/test/overview.csv) · [Chi phí khi mất tin](v13/results/test/outages.csv) · [Dashboard ngoại tuyến](v13/results/test/comparison.html)
+
+Trên 20 chuỗi mô phỏng mới, **V13 giảm regret so với MSE gốc ở cả 8 kịch bản và đạt 33.760/33.760 cửa sổ dưới 5%**. Kịch bản chuẩn giảm 4,66%, mức nhiễu nặng giảm 0,90%. Khoảng bootstrap 95% của chênh lệch còn chứa 0 ở bốn kịch bản. Giới hạn trước ngày thanh toán là 12 đơn và 3 khoản chi, kể cả khi tin trễ.
+
+Ở mức chuẩn, chi phí bình quân V13 vẫn cao hơn MSE gốc. MSE_INFO được cấp thêm cùng thông tin có regret thấp hơn V13 nhưng trượt 1.420 cửa sổ. Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v13/run.sh reruns/v13`.
+
 ## V12 — Dự phòng khi thông tin báo trước không hoàn hảo
 
 [Báo cáo V12](v12/README.md) · [Tổng hợp năm kịch bản](v12/results/test/overview.csv) · [Giao thức](v12/PROTOCOL.md) · [Dashboard ngoại tuyến](v12/results/test/comparison.html)
