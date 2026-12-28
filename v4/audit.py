@@ -28,9 +28,12 @@ def audit(out):
         assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
     seeds=meta['seeds']
     second=seeds==list(range(47001,47011))
-    assert second or seeds==list(range(46001,46011))
+    third=seeds==list(range(48001,48011))
+    assert second or third or seeds==list(range(46001,46011))
     methods=(['V4','V3','MSE','MSE2','V2','DP','ADAPT','MIN','CAP','CAP_SAFE','CAP_LOW']
-             if second else METHODS)
+             if second or third else METHODS)
+    if third:
+        methods=methods+[m+"_PLUS" for m in ("V4","DP","CAP","MIN","CAP_LOW")]
     grouped=defaultdict(list)
     with gzip.open(out/'daily.csv.gz','rt') as f:
         for row in csv.DictReader(f):
@@ -59,6 +62,9 @@ def audit(out):
                 alts=[int(r['q'+str(j)]) for j in range(6)]
                 assert 0<=min(alts)<=max(alts)<=65
                 assert min(alts)==alts[0]
+                if method.endswith("_PLUS"):
+                    orig=grouped[seed,method[:-5]][i]
+                    assert alts==[int(orig["q0"])]+[min(65,int(orig[f"q{j}"])+1) for j in range(1,6)]
                 state=max([0]+[30-i+j for j in range(max(0,i-29),i) if misses[j]])
                 assert state==int(r['remaining'])
                 assert q==alts[(state+5)//6]
