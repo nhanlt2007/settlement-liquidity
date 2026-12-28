@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V4 — Chi phí dự phòng sau lần thiếu vốn
+
+[Báo cáo V4](v4/README.md) · [Bảng tổng hợp 30 chuỗi](v4/results/overview.csv) · [Dashboard tải về để mở ngoại tuyến](v4/results/comparison.html)
+
+Qua ba đợt mô phỏng mới, V4 giảm 28,85% phần vốn tăng thêm bình quân trong ngày bảo vệ và giảm 3,47% regret so với V3. Regret vẫn cao hơn MSE gốc 16,44%. V4 đạt 6.308/6.330 cửa sổ trượt, V3 đạt 6.330/6.330. Chưa đạt đồng thời hai mục tiêu. Kết quả bên dưới dùng dữ liệu ở các lần chạy trước.
+
+Chạy lại V4 bằng `PYTHON="$PWD/.venv/bin/python" sh v4/run.sh reruns/v4` sau khi cài môi trường. Tệp dashboard của V4 nằm trong thư mục v4/results.
+
 ## V3 — Kiểm định kết hợp V2 và ROLL
 
 [Đọc báo cáo V3](v3/README.md) · [Tải dashboard ngoại tuyến](v3/results/test/comparison.html) · [Bảng kết quả](v3/results/test/summary.csv)
