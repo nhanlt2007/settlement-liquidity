@@ -1,5 +1,15 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V11 — Lịch chi và đơn hàng đã chốt
+
+[Báo cáo V11](v11/README.md) · [Dòng tiền gốc](v11/results/test/original/summary.csv) · [Lịch chi mô phỏng](v11/results/test/scheduled/summary.csv) · [Dashboard ngoại tuyến](v11/results/test/comparison.html)
+
+Trên 20 chuỗi mô phỏng mới, V11 chỉ dùng lịch sử đạt 4.220/4.220 cửa sổ dưới 5% nhưng regret cao hơn MSE gốc 14,91%. Giữ nguyên dòng tiền và giả định biết trước giá trị gộp 24/96 đơn, BOOK giảm regret 15,76% so với MSE gốc và đạt mọi cửa sổ.
+
+Trong kịch bản lịch chi riêng, **V11 giảm regret 11,75% và đạt 4.220/4.220 cửa sổ** khi giả định biết trước 3/4 khoản chi cùng 12/96 đơn. MSE được cấp cùng thông tin có regret thấp hơn nhưng trượt 1.237 cửa sổ. Các giả định về thời điểm biết trước cần được xác thực trên dữ liệu thật.
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v11/run.sh reruns/v11`.
+
 ## V10 — Dự báo từ từng giao dịch và chi phí dự phòng
 
 [Báo cáo V10](v10/README.md) · [Kết quả 12 phương án](v10/results/test/summary.csv) · [Từng cửa sổ](v10/results/test/windows.csv) · [Giới hạn dự báo theo mô hình](v10/results/information.csv) · [Dashboard ngoại tuyến](v10/results/test/comparison.html)
