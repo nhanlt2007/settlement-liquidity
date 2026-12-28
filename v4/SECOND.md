@@ -1,0 +1,7 @@
+# Đợt bổ sung sau khi phân tích đợt thứ nhất
+
+Đợt thứ nhất được chốt tại c33d857. Trên 10 seed 46001–46010, nếu giữ nguyên mức cơ sở V4 và chỉ cho phép tăng vốn, cận dưới hậu nghiệm của regret đã là 1,5243 so với 1,4620 của MSE. Điều này dẫn đến thử nghiệm thứ hai. Không thay đổi kết quả đợt đầu.
+
+Với mỗi ngày, q₀ là mức cơ sở, C* là chi phí khi biết trước nhu cầu. Với mọi q ≥ q₀, chi phí ít nhất bằng max(q₀,C*) vì chi phí giữ vốn bằng q và phần phạt không âm. Do đó regret ít nhất bằng max(0,q₀−C*) / max(1,C*). Cận này chỉ giải thích giới hạn trên một chuỗi với mức cơ sở cố định. Không đưa chi phí biết trước vào mô hình chọn vốn.
+
+Đợt thứ hai giảm hệ số phạt ở mức cơ sở, đồng thời chọn mức vốn bảo vệ nhỏ nhất có xác suất thiếu ước tính thấp hơn hoặc bằng giới hạn riêng cho từng nhóm ngày. Nếu không đạt, chọn 65 triệu đồng và vẫn tính thiếu hụt thực. Chỉ dùng 25 seed phát triển ban đầu để chọn trong 1.200 cấu hình. CAP có regret phát triển thấp nhất trong nhóm đạt mọi cửa sổ. CAP_SAFE giới hạn thêm số lần thiếu lặp dự kiến ở mức 0,35 trên 2.400 ngày. CAP_LOW ít cửa sổ lỗi nhất trong nhóm có regret thấp hơn MSE. Chốt tham số trong results/caps.json trước khi tạo 10 chuỗi 47001–47010. CAP là ứng viên chính của đợt bổ sung. Tái kiểm tra V4 ban đầu, V3, MSE, MSE2, V2, DP, ADAPT và MIN trên cùng dữ liệu mới. Giữ nguyên đơn vị, ngưỡng, tiêu chí, bootstrap và giao thức đợt thứ nhất. Không gộp hai đợt để chọn cấu hình.

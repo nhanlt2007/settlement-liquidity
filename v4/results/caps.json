@@ -1,0 +1,50 @@
+{
+  "CAP": {
+    "weight": 0.3,
+    "base": 9,
+    "tail": 0.0008,
+    "decay": 1.0,
+    "regret": 1.4364768127749286,
+    "cost": 33.43107155333333,
+    "days": 2457,
+    "premium": 2.195666666666667,
+    "premium_active": 5.361823361823362,
+    "misses": 89,
+    "failed": 0,
+    "worst": 1,
+    "expected_repeats_2400": 0.7191824030913094,
+    "floor": 1.2043860804981383
+  },
+  "CAP_SAFE": {
+    "weight": 0.3,
+    "base": 9,
+    "tail": 0.0005,
+    "decay": 0,
+    "regret": 1.4624690129064168,
+    "cost": 33.71990488666667,
+    "days": 2457,
+    "premium": 2.4845,
+    "premium_active": 6.067155067155067,
+    "misses": 89,
+    "failed": 0,
+    "worst": 1,
+    "expected_repeats_2400": 0.3423139232346085,
+    "floor": 1.2043860804981383
+  },
+  "CAP_LOW": {
+    "weight": 0.1,
+    "base": 6,
+    "tail": 0.012,
+    "decay": 0.5,
+    "regret": 1.280905177022524,
+    "cost": 31.640641268000003,
+    "days": 3159,
+    "premium": 1.03,
+    "premium_active": 1.956315289648623,
+    "misses": 126,
+    "failed": 321,
+    "worst": 2,
+    "expected_repeats_2400": 12.063587053757693,
+    "floor": 1.1245914266863153
+  }
+}
