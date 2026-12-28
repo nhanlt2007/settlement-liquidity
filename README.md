@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V5 — Dự báo và dự phòng cơ sở
+
+[Báo cáo V5](v5/README.md) · [Bảng kết quả](v5/results/test/summary.csv) · [Từng cửa sổ trượt](v5/results/test/windows.csv) · [Dashboard tải về để mở ngoại tuyến](v5/results/test/comparison.html)
+
+Trên 10 chuỗi mô phỏng mới, V5 giảm RMSE 12,58% so với MSE gốc và giảm dự phòng cơ sở 3,00% so với V4. V5 đạt **2.110/2.110 cửa sổ trượt dưới 5%**. Regret là 1,6194, cao hơn MSE gốc 4,66%. Hai kịch bản phụ thu một phần tiền vào hôm sau đạt cả hai tiêu chí trên mẫu thử với MSE huấn luyện lại theo từng lịch. Kết quả này chưa chứng minh V5 vượt MSE trên lịch gốc.
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v5/run.sh reruns/v5` sau khi cài môi trường theo hướng dẫn cuối trang. Kho chỉ dùng dữ liệu mô phỏng. Giữ dữ liệu riêng, chứng từ thật và khóa truy cập ngoài kho.
+
 ## V4 — Chi phí dự phòng sau lần thiếu vốn
 
 [Báo cáo V4](v4/README.md) · [Bảng tổng hợp 30 chuỗi](v4/results/overview.csv) · [Dashboard tải về để mở ngoại tuyến](v4/results/comparison.html)

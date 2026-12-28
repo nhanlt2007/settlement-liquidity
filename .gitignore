@@ -15,3 +15,15 @@ demo/*
 !demo/dashboard.html
 replay-future/
 reruns/
+# Local credentials and private imports
+*.pem
+*.p12
+*.pfx
+*.key
+*.db
+*.db-*
+.netrc
+secrets/
+private/
+raw-data/
+credentials*.json
