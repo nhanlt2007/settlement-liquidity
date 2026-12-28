@@ -1,0 +1,66 @@
+{
+  "models": {
+    "INTEGRATED": {
+      "price": 400,
+      "cap": 0.0175,
+      "tilt": 0.8,
+      "method": "state",
+      "regret": 1.4490592779126112,
+      "base": 30.969666666666665,
+      "reserve": 33.33383333333333,
+      "misses": 84,
+      "failed": 0,
+      "repeats": 0,
+      "expected_repeats_4800": 0.46017175925348414,
+      "expected_relative_loss": -8.943650692641425,
+      "bound": 1.2350380151674907
+    },
+    "CAUTIOUS": {
+      "price": 1200,
+      "cap": 0.0175,
+      "tilt": 0.3,
+      "method": "state",
+      "regret": 1.4871561951151648,
+      "base": 30.983333333333334,
+      "reserve": 33.61,
+      "misses": 76,
+      "failed": 0,
+      "repeats": 0,
+      "expected_repeats_4800": 0.12782066902985303,
+      "expected_relative_loss": -8.90454960230193,
+      "bound": 1.2557552835458514
+    },
+    "TRADE": {
+      "price": 300,
+      "cap": 0.0175,
+      "tilt": 0.8,
+      "method": "state",
+      "regret": 1.4372575477790297,
+      "base": 30.950166666666668,
+      "reserve": 33.228,
+      "misses": 85,
+      "failed": 0,
+      "repeats": 0,
+      "expected_repeats_4800": 0.6345567081466242,
+      "expected_relative_loss": -8.954252695640285,
+      "bound": 1.231669411090062
+    },
+    "EDGE": {
+      "price": 20,
+      "cap": 0.0125,
+      "tilt": 0.3,
+      "method": "state",
+      "regret": 1.2756368388682788,
+      "base": 29.953,
+      "reserve": 31.414666666666665,
+      "misses": 121,
+      "failed": 252,
+      "repeats": 20,
+      "expected_repeats_4800": 16.022706036833068,
+      "expected_relative_loss": -9.122353089876169,
+      "bound": 1.1304074655718208
+    }
+  },
+  "mse": 1.2859845973318125,
+  "configurations": 252
+}
