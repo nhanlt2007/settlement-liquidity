@@ -1,0 +1,131 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V9 · Regret và rủi ro thiếu vốn lặp lại</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#183331;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:auto;padding:32px 0 50px}h1,h2,p{margin:0}h1{font:normal clamp(30px,4vw,48px)/1.2 Georgia,serif;letter-spacing:-1.1px;margin:8px 0 14px}
+h2{font-size:18px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,header{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:1.3px;color:#28675e}
+select{font:inherit;color:inherit;background:white;border:1px solid #b5c9bf;padding:8px;border-radius:6px;max-width:100%}
+#status{color:#f6f8f4;background:#103c39;padding:18px 22px;font-size:17px;border-radius:10px}
+#explain,p{color:#516660;margin:10px 0}section{padding:20px;background:white;border:1px solid #dce5df;border-radius:12px;margin:16px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+td,th{padding:6px 10px;border-bottom:1px solid #e5eae5}th{color:#56665f;font-size:13px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}
+.active,.active td{background:#dff3e8}button{font:inherit;font-weight:650;color:#065d53;cursor:pointer;border:none;background:none;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+.bad{color:#af361a;font-weight:650}.good{color:#165d50;font-weight:650}
+#map{display:grid;gap:3px;grid-template-columns:56px repeat(211,1fr);column-gap:0;align-items:center;min-width:690px;font-size:12px}
+#map button{height:17px;width:100%;background:#dee9e3}#map button.one{background:#318877}#map button.fail{background:#d55a32}
+#map button.pick{outline:2px solid #142e29;z-index:1}#detail{padding:10px;background:#f2f6f3;margin-top:10px}
+footer{font-size:13px;color:#52665f} @media(max-width:650px){section{padding:12px}body{font-size:14px}td,th{padding:7px}main{padding-top:18px}}
+#chart{display:flex;align-items:end;gap:4px;height:157px;border-bottom:1px solid #dce5df}
+#chart button{width:100%;background:#147566;border-radius:3px 3px 0 0}
+#chart button.on{background:#bf541f}
+#axis{display:flex;justify-content:space-between;color:#52665f;font-size:12px}
+#state{color:#14392f;background:#f3f6f3;padding:9px}
+#lower{font-weight:600}
+#curve{width:100%;max-height:260px}#curve text{font-size:14px;fill:#395951}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}.controls div{background:#f1f6f2;border-radius:9px;padding:14px}
+.controls label,.controls b{display:block}.controls b{font-size:22px;color:#136257;margin-top:6px}
+input{width:100%;accent-color:#137061} @media(max-width:640px){.controls{grid-template-columns:1fr}#curve text{font-size:19px}}
+</style>
+<main>
+<header>Thanh khoản &nbsp; / &nbsp; V9 &nbsp; · &nbsp; Dữ liệu mô phỏng
+<span>20 chuỗi · 91001–91020</span></header>
+<h1>Regret và rủi ro thiếu vốn lặp lại</h1>
+<div id="status"></div><p id="explain"></p>
+<section><div class="line"><h2>Giới hạn regret theo mô hình</h2><small>Ước lượng trước kiểm định</small></div>
+<p>Đường xanh là cận trên, đường cam là cận dưới. Trục ngang biểu diễn mức rủi ro cho phép mỗi chuỗi có ít nhất một cửa sổ lỗi, theo thang logarit.</p>
+<svg id="curve" viewBox="0 0 760 223" role="img" aria-label="Cận regret giảm khi nới ngân sách rủi ro"></svg>
+<div class="controls"><div><label for="budget">Rủi ro cho phép trên một chuỗi</label>
+<input id="budget" type="range" min="0" max="10" value="0" step="1">
+<b id="estimate"></b><span id="suite"></span></div>
+<div><label for="spread">Độ phân tán giả định · Phân tích bổ sung</label>
+<input id="spread" type="range" min="0" max="9" value="9" step="1">
+<b id="range"></b><span id="hyp"></span></div></div>
+<p>Hai thanh trượt độc lập. Cận chỉ áp dụng cho mô hình rời rạc. Phần kiểm định bên dưới luôn dùng dữ liệu gốc và ngưỡng 5% ở từng cửa sổ.</p></section>
+<section><h2>So sánh trên 4.800 ngày</h2><p>Chọn tên phương án để xem các cửa sổ bên dưới. Dự phòng tính bằng triệu đồng. Phần tăng thêm lấy trung bình trên mọi ngày. Regret càng thấp càng tốt.</p>
+<div class="scroll"><table><thead><tr><th>Phương án</th><th>Cơ sở</th><th>Tăng thêm</th><th>Thực giữ</th><th>Regret</th><th>Ngày thiếu</th><th>Cửa sổ lỗi</th><th>Cao nhất</th></tr></thead>
+<tbody id="table"></tbody></table></div></section>
+<section><h2 id="stateTitle"></h2>
+<p>Vốn thực giữ bình quân theo số ngày bảo vệ còn lại. Chọn cột để xem chi tiết. Ngày 0 là khi không thiếu vốn trong 29 ngày trước.</p>
+<p id="repeat"></p><div id="chart"></div><div id="axis"><span>0 ngày</span><span>15 ngày</span><span>29 ngày</span></div>
+<div id="state" aria-live="polite"></div><p id="lower"></p></section>
+<section><div class="line"><h2 id="heading"></h2><select id="method" aria-label="Phương án"></select></div>
+<p>20 chuỗi × 211 cửa sổ, từ trái sang phải theo thời gian. Chọn ô hoặc dùng phím mũi tên để xem chi tiết. Xám nhạt là 0 ngày thiếu, xanh là 1 ngày, <b class="bad">cam là 2 ngày trở lên</b>.</p>
+<div class="scroll"><div id="map"></div></div>
+<div id="detail" aria-live="polite"></div></section>
+<footer>Quyết định trước một ngày · 30 ngày mỗi cửa sổ · Ngân sách 65 triệu đồng · Mỗi lần thiếu kích hoạt 29 ngày bảo vệ ở V9. Các cửa sổ chồng lấn. Kết quả mô phỏng không bảo đảm hiệu quả vận hành thực tế.</footer>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), fmt=(x,n=2)=>Number(x).toFixed(n).replace('.',',');
+function select(m){
+ el('method').value=m;
+ el('stateTitle').textContent='Vốn theo trạng thái · '+m;
+ const lower=data.summary.find(r=>r.method===m);
+ el('lower').textContent=lower?'Nếu giữ mức cơ sở này làm sàn và biết trước toàn bộ nhu cầu, regret tối thiểu để đạt mọi cửa sổ là '+fmt(lower.hindsight_floor,4)+'. Đây là phép tính hậu kiểm.':'';
+ const risk=data.repeat.find(r=>r.method===m);
+ el('repeat').textContent='Trong '+risk.active_days+' ngày bảo vệ, tổng xác suất thiếu dự báo là '+fmt(risk.predicted,3)+'. Ghi nhận '+risk.observed+' lần thiếu lặp lại trên '+lower.bad_paths+'/20 chuỗi có cửa sổ lỗi.';
+ const chart=el('chart');chart.replaceChildren();
+ const rows=data.states.filter(r=>r.method===m);
+ for(let i=0;i<30;i++){
+   const r=rows.find(t=>+t.remaining===i);
+   const b=document.createElement('button');chart.append(b);
+   if(!r){b.disabled=true;b.title='Không có quan sát';continue}
+   b.style.height=(100*r.reserve/65)+'%';
+   b.title='Còn '+i+' ngày · '+r.days+' quan sát · Thực giữ '+fmt(r.reserve)+' triệu · Cơ sở '+fmt(r.q0)+' triệu · '+r.misses+' lần thiếu';
+   b.setAttribute('aria-label',b.title);
+   b.onclick=()=>{chart.querySelector('.on')?.classList.remove('on');b.classList.add('on');el('state').textContent=b.title};
+ }
+ chart.firstChild.click();
+ document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('active',r.cells[0].innerText===m));
+ el('heading').textContent='Từng cửa sổ trượt · '+m;
+ const map=el('map');map.replaceChildren();
+ let worst=-1,focus;
+ const first=91001;
+ for(let s=first;s<first+20;s++){
+  const label=document.createElement('span');label.textContent=s;map.append(label);
+  data.windows[[m,s].join('/')].forEach((v,i)=>{
+   const b=document.createElement('button'); b.className=v>=2?'fail':v?'one':'';
+   b.title='Chuỗi '+s+' · '+data.dates[i].join(' → ')+' · '+v+'/30 ngày thiếu ('+fmt(v/30*100)+'%)';
+   b.setAttribute('aria-label',b.title);b.tabIndex=-1;
+   b.onclick=()=>{const old=map.querySelector('.pick');if(old){old.classList.remove('pick');old.tabIndex=-1}
+     b.tabIndex=0;b.classList.add('pick');el('detail').textContent=b.title};
+   b.onkeydown=e=>{const offset={ArrowLeft:-1,ArrowRight:1,ArrowDown:212,ArrowUp:-212}[e.key];
+     if(offset){e.preventDefault();const next=map.children[(s-first)*212+i+1+offset];if(next?.tagName==='BUTTON'){next.click();next.focus()}}};
+   map.append(b);if(v>worst){worst=v;focus=b}
+  })
+ }
+ focus.click();
+}
+function estimates(){
+ const list=data.limits, r=list[+el('budget').value], scale=data.spread[+el('spread').value];
+ const x=b=>65+656*(1+Math.log(+b)/Math.log(1/+list[0].path_failure_budget)), y=a=>180-260*(a-.95);
+ const points=k=>list.map(v=>x(v.path_failure_budget)+','+y(+v[k])).join(' ');
+ const tick=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+ el('curve').innerHTML=[1,1.2,1.4,1.6].map(v=>'<path d="M65 '+y(v)+' H721" stroke="#dae3df"/>'+tick(30,y(v)+5,fmt(v,1))).join('')+
+  [0,2,4,6,8,10].map(i=>tick(x(list[i].path_failure_budget),210,fmt(list[i].path_failure_budget*100,i===0?2:0)+'%')).join('')+
+  '<polyline points="'+points('upper')+'" fill="none" stroke="#137061" stroke-width="3"/><polyline points="'+points('lower')+'" fill="none" stroke="#c8582d" stroke-width="3"/>'+
+  '<path d="M'+x(r.path_failure_budget)+' 10 V183" stroke="#173e37" stroke-dasharray="4 4"/>'+
+  ['upper','lower'].map(k=>'<circle r="4" fill="#173e37" cx="'+x(r.path_failure_budget)+'" cy="'+y(+r[k])+'"/>').join('');
+ el('estimate').textContent=fmt(100*r.path_failure_budget,3)+'% · '+fmt(r.lower,4)+' – '+fmt(r.upper,4);
+ el('suite').textContent='Xác suất mục tiêu cả 20 chuỗi đạt khoảng '+fmt(100*r.suite_pass_target)+'%.';
+ el('range').textContent=scale.spread_pct+'% · '+fmt(scale.lower,4)+' – '+fmt(scale.upper,4);
+ el('hyp').textContent='Giữ mục tiêu 95% cho cả 20 chuỗi. MSE phát triển cố định ở '+fmt(scale.reference_dev_mse,4)+'.';
+}
+el('budget').oninput=estimates;el('spread').oninput=estimates;estimates();
+function render(){
+ const rows=data.summary,by=m=>rows.find(r=>r.method===m);
+ const primary='V9',v=by(primary),m=by('MSE'),delta=100*(v.regret/m.regret-1);
+ el('status').textContent='Regret '+primary+' '+fmt(v.regret,4)+' · '+(delta>0?'cao hơn ':'thấp hơn ')+fmt(Math.abs(delta))+'% so với MSE gốc · '+(v.windows-v.failed)+'/4220 cửa sổ dưới 5%.';
+ el('explain').textContent='BALANCED có regret thấp nhất trong nhóm đạt mọi cửa sổ. EDGE và COST có regret thấp hơn MSE nhưng đều có cửa sổ vượt ngưỡng.';
+ el('table').replaceChildren();el('method').replaceChildren();
+ for(const r of rows){
+  const tr=el('table').insertRow(),b=document.createElement('button');b.textContent=r.method;
+  b.onclick=()=>select(r.method);tr.insertCell().append(b);el('method').add(new Option(r.method,r.method));
+  for(const val of [fmt(r.base),fmt(r.extra),fmt(r.reserve),fmt(r.regret,4),r.misses,r.failed,fmt(100*r.worst_rate)+'%'])tr.insertCell().textContent=val;
+  tr.cells[6].className=+r.failed?'bad':'good'
+ }
+ select(primary)
+}
+el('method').onchange=e=>select(e.target.value);render()
+</script></html>

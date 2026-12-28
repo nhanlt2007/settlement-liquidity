@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V9 — Giới hạn regret và rủi ro thiếu vốn lặp lại
+
+[Báo cáo V9](v9/README.md) · [Kết quả 13 phương án](v9/results/test/summary.csv) · [Cận theo mô hình](v9/results/bounds.csv) · [Dashboard ngoại tuyến](v9/results/test/comparison.html)
+
+V9 đạt **4.220/4.220 cửa sổ dưới 5%** trên 20 chuỗi mô phỏng mới, regret 1,5673 so với MSE gốc 1,3749. BALANCED có regret thấp nhất trong nhóm đạt mọi cửa sổ, ở mức 1,5198. EDGE giảm 1,84% regret so với MSE nhưng trượt 225 cửa sổ. Chưa có phương án đạt đồng thời hai mục tiêu.
+
+V9 tính cận regret theo xác suất một chuỗi có ít nhất một cửa sổ lỗi và kiểm tra độ nhạy của cận với mô hình dự báo. Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v9/run.sh reruns/v9`. Các báo cáo cũ dùng tập kiểm định khác.
+
 ## V8 — Phân vị có điều kiện và dự phòng thích ứng
 
 [Báo cáo V8](v8/README.md) · [Đợt chính](v8/results/test/summary.csv) · [Đợt bổ sung](v8/results/second/summary.csv) · [Dashboard tải về để mở ngoại tuyến](v8/results/comparison.html)
