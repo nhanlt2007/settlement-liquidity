@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V7 — Quy hoạch động cho dự phòng thanh khoản
+
+[Báo cáo V7](v7/README.md) · [Kết quả 14 phương án](v7/results/test/summary.csv) · [Từng cửa sổ](v7/results/test/windows.csv) · [Dashboard ngoại tuyến](v7/results/test/comparison.html)
+
+Trên 20 chuỗi mô phỏng mới, V7 đạt **4.220/4.220 cửa sổ dưới 5%** với tỷ lệ thiếu cao nhất 3,33%. Regret V7 là 1,5704, cao hơn MSE gốc 10,43%. Chưa có phương án đạt cả hai mục tiêu. Phân tích hậu kiểm cho thấy nếu giữ sàn cơ sở V7 thì ngay cả khi biết trước nhu cầu, regret thấp nhất để đạt mọi cửa sổ vẫn là 1,4450 so với 1,4220 của MSE.
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v7/run.sh reruns/v7` sau khi cài môi trường. Các báo cáo trước dùng tập kiểm định khác.
+
 ## V6 — Điều chỉnh dự phòng sau lần thiếu vốn
 
 [Báo cáo V6](v6/README.md) · [Đợt chính](v6/results/test/summary.csv) · [Đợt bổ sung](v6/results/safety/summary.csv) · [Dashboard tải về để mở ngoại tuyến](v6/results/comparison.html)
