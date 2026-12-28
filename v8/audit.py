@@ -60,7 +60,10 @@ def quantiles(folder,traces,seeds):
 
 def main(out):
     meta = json.loads((out/'manifest.json').read_text())
-    seeds = list(range(81001,81021))
+    second = 'v8/second.py' in meta['sha256']
+    seeds = list(range(82001,82021)) if second else list(range(81001,81021))
+    methods = ('MSE','V7','V8','NO_FLOOR','INTEGRATED','CAUTIOUS','TRADE','EDGE','UNCAL','POST') if second else METHODS
+    primary = 'INTEGRATED' if second else 'V8'
     assert meta['seeds']==seeds and meta['source']=='synthetic' and meta['scenario']=='same'
     for p,h in meta['sha256'].items():
         assert hashlib.sha256((Path(__file__).resolve().parents[1]/p).read_bytes()).hexdigest()==h
@@ -68,11 +71,11 @@ def main(out):
     with gzip.open(out/'daily.csv.gz','rt') as f:
         for r in csv.DictReader(f):
             traces[r['method']][int(r['seed'])].append(r)
-    assert set(traces)==set(METHODS)
+    assert set(traces)==set(methods)
     quantiles(out,traces,seeds)
     bounds = []
     total,individual,windows,pairs,events,states = [],[],[],[],[],[]
-    for m in METHODS:
+    for m in methods:
         assert sorted(traces[m])==seeds
         combined = []
         for seed in seeds:
@@ -104,14 +107,14 @@ def main(out):
                 states.append(dict(method=m,remaining=d,days=len(group),
                     misses=sum(int(r['violated']) for r in group),
                     **{k:np.mean([float(r[k]) for r in group]) for k in ('q0','reserve','extra','regret','survival')}))
-    draws = np.random.default_rng(81234).integers(0,len(seeds),size=(10000,len(seeds)))
-    for ref in METHODS:
-        if ref=='V8':
+    draws = np.random.default_rng(82234 if second else 81234).integers(0,len(seeds),size=(10000,len(seeds)))
+    for ref in methods:
+        if ref==primary:
             continue
         for metric in ('regret','reserve','cost','extra','failed','repeats','low_regret','base'):
             def values(model):
                 return np.array([r[metric] for r in individual if r['method']==model])
-            delta = values('V8')-values(ref)
+            delta = values(primary)-values(ref)
             lo,hi = np.quantile(delta[draws].mean(1),[.025,.975])
             pairs.append(dict(reference=ref,metric=metric,difference=delta.mean(),low=lo,high=hi,
                               wins=int((delta<0).sum()),ties=int((delta==0).sum()),paths=len(delta)))

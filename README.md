@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V8 — Phân vị có điều kiện và dự phòng thích ứng
+
+[Báo cáo V8](v8/README.md) · [Đợt chính](v8/results/test/summary.csv) · [Đợt bổ sung](v8/results/second/summary.csv) · [Dashboard tải về để mở ngoại tuyến](v8/results/comparison.html)
+
+Trên 40 chuỗi mô phỏng mới, V8 đạt 4.220/4.220 cửa sổ dưới 5% ở đợt chính và 4.217/4.220 ở đợt bổ sung. Regret cao hơn MSE gốc lần lượt 15,95% và 13,45%. Đưa trần vốn vào quy hoạch động giảm 2,06% regret so với V8 ở đợt bổ sung. **Chưa có phương án nào đạt đồng thời cả hai mục tiêu.**
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v8/run.sh reruns/v8` sau khi cài môi trường. Các báo cáo cũ dùng tập kiểm định khác.
+
 ## V7 — Quy hoạch động cho dự phòng thanh khoản
 
 [Báo cáo V7](v7/README.md) · [Kết quả 14 phương án](v7/results/test/summary.csv) · [Từng cửa sổ](v7/results/test/windows.csv) · [Dashboard ngoại tuyến](v7/results/test/comparison.html)
