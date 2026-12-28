@@ -29,4 +29,5 @@ for name in ("frozen.json",):
 PY
 "$PYTHON" -B -m v10.validate "$out/test"
 "$PYTHON" -B -m v10.audit "$out/test"
+"$PYTHON" -B -m v10.information "$out"
 "$PYTHON" -B -m v10.report "$out/test"

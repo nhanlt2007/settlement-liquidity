@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V10 — Dự báo từ từng giao dịch và chi phí dự phòng
+
+[Báo cáo V10](v10/README.md) · [Kết quả 12 phương án](v10/results/test/summary.csv) · [Từng cửa sổ](v10/results/test/windows.csv) · [Giới hạn dự báo theo mô hình](v10/results/information.csv) · [Dashboard ngoại tuyến](v10/results/test/comparison.html)
+
+Trên 20 chuỗi mô phỏng mới, V10 giữ **4.220/4.220 cửa sổ dưới 5%**. RMSE giảm 8,82% so với MSE gốc nhưng regret là 1,6350 so với 1,4236. V9 chạy lại trên cùng mẫu đạt 1,6362. EDGE giảm regret 3,31% so với MSE và trượt 316 cửa sổ. Chưa có phương án đạt cả hai mục tiêu.
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v10/run.sh reruns/v10`. Các phiên bản trước được báo cáo trên mẫu khác.
+
 ## V9 — Giới hạn regret và rủi ro thiếu vốn lặp lại
 
 [Báo cáo V9](v9/README.md) · [Kết quả 13 phương án](v9/results/test/summary.csv) · [Cận theo mô hình](v9/results/bounds.csv) · [Dashboard ngoại tuyến](v9/results/test/comparison.html)
