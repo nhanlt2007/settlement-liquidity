@@ -11,7 +11,7 @@ from collections import Counter,defaultdict
 from datetime import date,timedelta
 
 root=Path(__file__).resolve().parents[1]
-out=Path(sys.argv[1]) if len(sys.argv)>1 else root/"demo"
+out=Path(sys.argv[1]) if len(sys.argv)>1 else root/"confirmation"
 doc=json.loads((out/"summary.json").read_text())
 meta=doc["meta"]
 cfg=meta["cfg"]
@@ -34,6 +34,13 @@ with (out/"decisions.csv").open() as f:
         close(work+res,cfg["budget_million"])
         assert min(res,work,regret)>=0
         assert int(r["violated"])==int(y>res)
+        past=len(seen[key])%cfg["window"]
+        assert int(r["fold"])==1+pos//cfg["window"]
+        assert day-date.fromisoformat(r["cal_first"])==timedelta(days=cfg["calibration"]+past)
+        missed=sum(v[1] for v in seen[key][-past:]) if past else 0
+        assert int(r["misses_before"])==missed
+        if r["method"]=="HARD" and missed>=math.ceil(cfg["window"]*cfg["alpha"])-1:
+            assert res==cfg["budget_million"]
         if r["upper"]:
             upper=float(r["upper"])
             assert int(r["covered"])==int(y<=upper)
@@ -72,4 +79,18 @@ for case,data in doc["results"].items():
         assert len(rows)==cfg["test_days"]
         close(statistics.mean(a for a,b in rows),v["mean"])
         assert sum(b for a,b in rows)==v["violations"]
+        wins=data["windows"][method]
+        assert len(wins)*cfg["window"]==len(rows)
+        failed=0
+        for i,win in enumerate(wins):
+            part=rows[i*cfg["window"]:(i+1)*cfg["window"]]
+            observed=sum(b for a,b in part)
+            assert observed==win["violations"]
+            close(observed/len(part),win["violation"])
+            close(statistics.mean(a for a,b in part),win["mean"])
+            failed+=int(observed/len(part)>=cfg["alpha"])
+        assert failed==v["failed_windows"]
+        if method!="V2":
+            close(data["summary"]["V2"]["mean"]-v["mean"],data["delta"][method]["mean"])
+assert len(seen)==sum(len(data["summary"]) for data in doc["results"].values())
 print(sum(map(len,seen.values())),"decisions,",sum(c.total() for c in counts.values()),"audit rows verified.")
