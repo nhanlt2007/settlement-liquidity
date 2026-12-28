@@ -1,70 +1,91 @@
-# Đối soát giao dịch và tối ưu dự phòng thanh khoản
+# Đối soát giao dịch và dự phòng thanh khoản
 
-Mở [dashboard ngoại tuyến](demo/dashboard.html) trong trình duyệt. Không cần máy chủ. Các số liệu trong bản demo đến từ dữ liệu mô phỏng, không phải sao kê hoặc hợp đồng thực. Xem hai bản đề cương bên cạnh thư mục này trong tệp ZIP.
+[So sánh các chính sách](results.html) · [Giao thức kiểm định](PROTOCOL.md) · [Dữ liệu và giả định](DATA.md) · [Kết quả ngoài mẫu](holdout.csv)
 
-## Đọc kết quả
+Tải dự án và mở **results.html** trực tiếp trong trình duyệt. Trang này chạy ngoại tuyến. Hai bảng chi tiết trong [confirmation](confirmation/dashboard.html) và [development](development/dashboard.html) hiển thị 11 mô hình chính, đối soát và chi phí theo ngày. Hai phương án trượt bổ sung nằm trong bảng so sánh và các tệp rolling.csv, rolling.json. Tất cả dữ liệu là mô phỏng. Không có lệnh giao dịch tiền thật.
 
-- Chọn kịch bản và mô hình. Kéo thanh chọn ngày để xem nhu cầu, dự báo, cận và số vốn giữ lại. Bảng đối soát luôn so sánh hai chế độ bật và tắt cổng.
-- Tập kiểm định có 240 ngày, tương ứng 23.040 giao dịch tại các ngày ra quyết định cho hôm sau. Mỗi ngày xuất hiện một lần trong từng cặp kịch bản và phương pháp. 14.400 dòng quyết định là kết quả phát lại, không phải 14.400 quan sát độc lập.
-- Phép so sánh chính là FULL với MSE. Trong lần chạy chuẩn, FULL có regret trung bình 1,207 so với 1,188 của MSE. Khoảng 95% của chênh lệch chứa 0. Không có bằng chứng để ưu tiên SPO+ ở đây. B2 có regret thấp nhất nhưng bỏ kiểm chứng nguồn. Kết quả đó không chứng nhận tính hợp lệ của chứng từ.
-- Ví dụ về giới hạn vốn nằm ở kịch bản trễ toàn bộ. FULL có cận vượt vốn 23 ngày và thực thiếu 12 ngày. Cận vượt vốn và thiếu tiền thật là hai biến khác nhau.
-- Lỗi OCR và lỗi số được tạo ở hai vị trí khác nhau, giữ cùng biên độ. Trường reason tách quote và number, với ưu tiên từ chối khi thiếu nguồn. Đây không phải phép đo độ chính xác của một mô hình OCR hay LLM.
+## Kết luận
 
-## Chạy lại trên macOS Apple silicon
+V2 giảm regret trung bình trên các chuỗi mô phỏng độc lập so với SPO+ và MSE ban đầu. V2 vẫn có những cửa sổ vượt ngưỡng. Nếu ưu tiên giữ tỷ lệ thiếu vốn dưới 5% ở từng cửa sổ 30 ngày, **ROLL** là phương án thử nghiệm đạt yêu cầu đó trên năm chuỗi bổ sung. Chi phí giữ vốn tăng đáng kể. Chưa có bằng chứng rằng riêng SPO+ mang lại lợi thế ổn định khi giữ nguyên mô hình và cách hiệu chuẩn.
 
-Đã kiểm tra với CPython 3.13.14. Mở Terminal tại thư mục chứa README này. Cần có uv và Python 3.13. Dùng thư mục kết quả mới cho mỗi lần chạy. Tệp launch.sh dùng chung thư viện OpenMP của PyTorch cho LightGBM trên macOS.
+### Năm chuỗi mới sau khi khóa cơ chế trượt
+
+Mỗi chuỗi có 240 ngày kiểm định. Trong một cửa sổ 30 ngày, một ngày thiếu vốn tương ứng 3,33% và hai ngày tương ứng 6,67%. Bảng dùng các seed 42001–42005 trong [holdout.csv](holdout.csv). Mỗi dòng dùng cùng 1.200 ngày mô phỏng.
+
+| Phương pháp | Regret TB | Chi phí TB | Ngày thiếu | Kỳ cố định đạt / 40 | Cửa sổ trượt đạt / 1.055 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| FULL, SPO+ cũ | 1,2438 | 31,132 | 45 | 30 | 768 |
+| MSE cũ | 1,2626 | 31,562 | 45 | 28 | 757 |
+| MSE2, cùng cấu hình V2 | 1,2265 | 30,630 | 39 | 34 | 869 |
+| V2 | 1,2251 | 30,637 | 40 | 33 | 848 |
+| SAFE | 1,5053 | 34,258 | 31 | 40 | 977 |
+| ROLL | 1,6489 | 35,464 | 25 | 40 | 1.055 |
+| ROLL_MAX | 2,9314 | 49,709 | 25 | 40 | 1.055 |
+
+V2 giảm regret 1,51% so với FULL và 2,97% so với MSE cũ trên nhóm này. Riêng ROLL tăng regret 34,6% so với V2, nhưng giảm 43,75% so với ROLL_MAX khi hai phương án có cùng số ngày thiếu. Tỷ lệ cao nhất của ROLL là 3,33%. Cửa sổ trượt chồng lấn nên không thể xem đây là 1.055 mẫu độc lập. Nếu nhu cầu thường xuyên vượt ngân sách 65 triệu đồng, ngay cả giữ hết vốn cũng có thể vi phạm.
+
+## Vì sao SPO+ cũ chưa vượt MSE?
+
+1. **Hàm học và cách chấm khác nhau.** SPO+ dùng chi phí tuyệt đối trên lưới cố định. Khi vận hành, cận trên được cộng sau huấn luyện và có thể quyết định luôn mức vốn. Điểm báo cáo lại chia phần chi phí vượt tối ưu cho chi phí tối ưu có sàn 1. Trên chuỗi cũ, 11 ngày nhu cầu không quá 5 triệu đồng chiếm 44,92% tổng regret của FULL. Hệ số phạt thiếu vốn là 12, chi phí giữ vốn là 1.
+2. **Dự báo điểm lệch thấp.** Trên chuỗi cũ, FULL có sai lệch trung bình −1,946 triệu đồng và RMSE 6,030. MSE lần lượt là −0,369 và 5,792. Phần bù hiệu chuẩn trung bình của FULL là 11,664 triệu đồng so với 9,820 của MSE. Đây là dấu hiệu đo được, không phải bằng chứng nhân quả độc lập.
+3. **Mức sai số trung bình không giới hạn số lần thiếu từng kỳ.** ACI cập nhật khi nhu cầu vượt cận, trong khi thiếu vốn đo sau khi làm tròn và áp ngân sách. Nếu đặt lại bộ đếm sau 30 ngày, hai lần thiếu ở hai phía ranh giới vẫn có thể cùng nằm trong cửa sổ trượt.
+
+## Phương pháp kiểm tra
+
+- FULL là mạng cũ, MSE là mạng tương ứng học bằng sai số bình phương. B1, B2, RAW và SPO được giữ để đối chiếu. Cả 14.400 quyết định cũ khớp khi chạy lại, trừ độ trễ.
+- V2 thay mạng ẩn bằng hồi quy tuyến tính có điều chuẩn với ba giá trị doanh số trễ, hai biến chu kỳ tuần và hai tỷ lệ về ngoại lệ. Các đặc trưng và trần chống ngoại lệ của nhãn học chỉ dùng tập huấn luyện. Bắt đầu từ nghiệm ridge, tinh chỉnh 40 bước với MSE có điều chuẩn cộng 0,1 lần SPO+ chia cho 10. Tính đạo hàm qua chi phí, không đưa hiệu chuẩn vào quá trình học. MSE2 giữ nghiệm ridge. Mô hình nhẹ tất định, không cần chọn seed khởi tạo.
+- V2 trộn đều phân vị thực nghiệm và phân vị xấp xỉ chuẩn trên 120 sai số có dấu gần nhất. Mức ban đầu là 0,045. Khi chưa thiếu, cho phép nới theo bình phương tiến độ kỳ. Sau khi thiếu, mức hiệu dụng tối đa là 0,03. ACI2 dùng dự báo V2 và hiệu chuẩn cũ. Quy tắc pha trộn là phương pháp thực nghiệm, không có bảo đảm độ phủ phân phối tự do.
+- SAFE tăng sàn dự phòng sau khi đã dùng hết số lần thiếu cho phép trong kỳ. Sàn dùng dự báo cộng trung bình sai số và 3,25 độ lệch chuẩn. HARD giữ hết ngân sách sau mốc đó. Cả hai đặt lại khi bắt đầu kỳ mới.
+- ROLL và ROLL_MAX chạy lại trên chuỗi dự báo V2 được giữ nguyên. Nếu có ngày thiếu trong 29 ngày vừa qua, ROLL tăng sàn theo sai số của tối đa 120 ngày đã quan sát. Khi chưa đủ 30 sai số, dùng hai lần phần bù V2. ROLL_MAX giữ hết ngân sách. Mỗi phương án đếm lần thiếu theo quyết định của chính mình.
+
+## Phân biệt tinh chỉnh với xác nhận
+
+| Giai đoạn | FULL | MSE | V2 | MSE2 | Kỳ V2 đạt |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 240 ngày đã dùng tinh chỉnh | 1,2074 | 1,1876 | 1,1563 | 1,1737 | 8/8 |
+| 240 ngày tiếp theo | 1,0500 | 1,0608 | 1,0759 | 1,0754 | 6/8 |
+| Năm chuỗi 41001–41005 | 1,2682 | 1,3098 | 1,2223 | 1,2233 | 32/40 |
+| Năm chuỗi 42001–42005 | 1,2438 | 1,2626 | 1,2251 | 1,2265 | 33/40 |
+
+Các cột phương pháp là regret trung bình. Trên hai nhóm seed độc lập, V2 chỉ có regret thấp hơn MSE2 ở 3/10 chuỗi. Không nên quy toàn bộ cải thiện so với phiên bản cũ cho SPO+.
+
+- [Giao thức](PROTOCOL.md) và cấu hình được khóa ở 5923c66. Commit f593195 chỉ sửa kiểu số khi ghi JSON. Thời gian huấn luyện mở rộng theo từng kỳ, giữ riêng 120 ngày hiệu chuẩn và 30 ngày kiểm định. Chuỗi nối tiếp giữ nguyên 720 ngày đầu của dữ liệu giao dịch, nhãn và dòng tiền. Kiểm định xác nhận từ 21/12/2025 đến 17/08/2026.
+- Trên đoạn nối tiếp, tỷ lệ thiếu của V2 là 3,75% nhưng kỳ 1 và 5 cùng có 2/30 ngày thiếu. Chênh lệch regret V2 trừ FULL là +0,0259 với khoảng bootstrap ghép cặp 95% từ −0,0263 đến +0,0759. So với MSE2, chênh lệch +0,0005 có khoảng từ −0,0062 đến +0,0065. Bootstrap theo khối vòng 7 ngày, 2.000 lượt. Không dùng khoảng đó để khẳng định đạt 5% từng kỳ.
+- SAFE đạt 8/8 kỳ cố định trên đoạn nối tiếp nhưng trượt 35/211 cửa sổ chồng lấn. Ở năm chuỗi 41001–41005, SAFE đạt 39/40 kỳ. Giao thức bổ sung cho ROLL được khóa tại dbc39ae, sau khi đã xem đoạn nối tiếp. Chỉ nhóm 42001–42005 là kiểm định mới cho hai chính sách trượt. Các thử nghiệm nhiễu trên hai chuỗi chính dành cho phân tích độ nhạy.
+- Tất cả chính sách dùng cùng lưới dự phòng từ 0 đến 65 triệu đồng, bước 1 triệu. Chi phí một ngày bằng dự phòng cộng 12 lần phần thiếu. Mẫu số regret là chi phí nhỏ nhất khi biết trước nhu cầu trên cùng lưới, có sàn 1. Báo cáo toàn bộ ngày kể cả khi cận vượt ngân sách. Chi phí chưa tính lãi liên kỳ, độ trễ nhận nhãn và công xử lý ngoại lệ.
+
+## Chạy lại
+
+Kiểm tra tệp đã lưu bằng Python 3.10 trở lên. Hai lệnh đầu chỉ cần thư viện chuẩn.
+
+```sh
+python3 checks/verify.py development
+python3 checks/verify.py confirmation
+python3 checks/rolling.py development confirmation
+python3 checks/overview.py
+```
+
+Đã chạy với Python 3.13 trên macOS Apple silicon. Cài phụ thuộc từ requirements.txt. Bản ZIP cục bộ kèm wheel EvidRoute và danh sách phiên bản macOS trong vendor. Kho Git không chứa wheel hay cơ sở dữ liệu. Có thể tạo lại từ seed.
 
 ```sh
 uv venv --python 3.13 .venv
-uv pip install --python .venv/bin/python -r vendor/versions-macos.txt vendor/evidroute-1.7.0-*.whl
+uv pip install --python .venv/bin/python -r requirements.txt
 export PYTHON="$PWD/.venv/bin/python"
 sh launch.sh test
 sh launch.sh --out replay
+sh launch.sh --config future.json --out replay-future
 "$PYTHON" checks/verify.py replay
+"$PYTHON" checks/verify.py replay-future
+"$PYTHON" checks/rolling.py replay replay-future
 ```
 
-Để kiểm tra bản đã đóng gói mà không cài thư viện học máy, dùng Python 3.10 trở lên và chạy `python3 checks/verify.py demo`. Tập lệnh kiểm tra dấu vân tay mã nguồn, các ngày, chi phí, nghiệm biết trước, ràng buộc, chuỗi đồ thị, số lần vi phạm và phân luồng. Không chạy với tùy chọn Python -O vì tùy chọn đó tắt assert.
-
-Để kiểm tra độ nhạy theo khởi tạo, giữ nguyên cơ sở dữ liệu demo và chạy riêng lệnh sau sau khi đã đặt PYTHON như trên.
+Để chạy lại hai nhóm seed, dùng thư mục đầu ra mới. Trên macOS, launch.sh dùng chung OpenMP của PyTorch và LightGBM. Không bật tùy chọn cho phép nhiều bản OpenMP cùng lúc.
 
 ```sh
-DYLD_LIBRARY_PATH="$("$PYTHON" -c 'import importlib.util,pathlib;print(pathlib.Path(importlib.util.find_spec("torch").origin).parent/"lib")')" "$PYTHON" checks/seeds.py > replay/seeds.csv
+mkdir -p reruns
+export DYLD_LIBRARY_PATH="$("$PYTHON" -c 'import importlib.util,pathlib;print(pathlib.Path(importlib.util.find_spec("torch").origin).parent/"lib")')"
+"$PYTHON" checks/replicate.py reruns/replications.csv
+"$PYTHON" checks/holdout.py reruns/holdout.csv
 ```
 
-Trên hệ khác có thể thử cài `requirements.txt` nếu có các gói tương thích. Tệp wheel trong vendor dành riêng cho macOS ARM64 và đi kèm giấy phép MIT của EvidRoute. Chưa kiểm thử trên Windows hoặc Linux. Không dùng tùy chọn cho phép nhiều bản OpenMP chạy đồng thời.
-
-## Bản đồ tệp
-
-| Tệp | Nội dung |
-| --- | --- |
-| settings.json | Seed, dung sai, cửa sổ, mức phạt, ngân sách và cấu hình học |
-| schema.sql, ledger.py | Lược đồ, dữ liệu mẫu, phân luồng và kịch bản trễ |
-| policy.py | Dự báo, hàm SPO+, chọn nghiệm và cập nhật ACI |
-| run.py, report.py, template.html | Chạy nghiên cứu, thống kê và xuất trang HTML |
-| test_study.py | 11 kiểm thử, gồm đạo hàm số, chặn rò rỉ thời gian và nghiệm khi thiếu vốn |
-| demo/demo.sqlite | Hợp đồng có phiên bản, sổ giao dịch, nhãn và dòng tiền |
-| demo/audit.csv.gz | Nhật ký qua cổng. Nối id với ledger.id, sau đó nối ref với contracts.ref |
-| demo/decisions.csv | Từng ngày, mốc cắt, dự báo, cận, quyết định, chi phí và regret |
-| demo/summary.json | Cấu hình, phiên bản, SHA-256, chỉ số chung, từng kỳ và chênh lệch ghép cặp |
-| demo/series.json | Chuỗi đồ thị làm tròn bốn chữ số. Dùng decisions.csv khi tính lại |
-| demo/seeds.csv | Năm lần khởi tạo trên cùng dữ liệu chuẩn, không gộp vào khoảng bootstrap |
-
-Thư mục ban đầu không phải kho Git nên trường commit để trống. Dùng SHA-256 trong meta.files để định danh mã chạy và SHA256SUMS ở gốc gói để xác minh bản phát hành. Thời gian đo có thể thay đổi theo máy. p50 và p95 của gate đo một dòng đã đọc vào bộ nhớ. Thời gian quyết định gồm dự báo, dựng cận khi có và chọn mức dự phòng.
-
-## Hợp đồng đầu vào
-
-Dùng cơ sở dữ liệu SQLite do người dùng kiểm soát, tạo đúng thứ tự cột trong schema.sql. Đầu vào được mở chỉ đọc. Mỗi ngày ISO YYYY-MM-DD phải liên tiếp, có bản ghi cash và ít nhất một giao dịch. Với mặc định cần ít nhất 460 ngày. Mỗi ledger.id phải có một nhãn truth. Các khóa tài liệu phải ổn định và không tái sử dụng giữa phiên bản. Câu phí chuẩn có dạng `M01 fee 125 bps`. Mức 125 bps tương ứng 1,25%. Nguồn cần chuẩn hóa trước bằng bộ chuyển đổi riêng nếu dùng PDF hoặc ảnh quét. Chỉ dùng bản sao đã loại bỏ dữ liệu định danh. Nhật ký xuất vẫn chứa mã giao dịch, mã điều khoản và chênh lệch, cần lưu trong phạm vi được phép.
-
-```sh
-sh launch.sh --db /duong/dan/da-an-danh.sqlite --out external-run
-```
-
-- ledger.paid là giá trị thanh toán của dòng đã quan sát khi chốt sổ. cash.inflow là tiền đã về thực tế. Không suy ra dòng tiền thực bằng cách loại bỏ khoản đang rà soát.
-- truth.mismatch là nhãn sai lệch đã xác nhận độc lập. truth.invalid biểu thị thiếu nguồn, câu sai hoặc số không có căn cứ. Độ tin cậy thấp tự nó không phải nhãn sai. Cần đồng bộ quy ước dung sai khi so sánh với nhãn. Dữ liệu mô phỏng cố định nhãn theo dung sai gốc 1 đồng.
-- Mỗi đặc trưng phải có trước quyết định, kể cả dòng tiền ngày vừa chốt. Nếu nguồn có bản ghi đến muộn, cần dựng ảnh chụp đúng thời điểm, lưu thời gian nhãn sẵn sàng và sửa lịch cập nhật trước khi chạy. Công cụ chưa tự khôi phục lịch sử sửa đổi hay kiểm chứng nguồn gốc của hợp đồng.
-- B1, B2 và RAW vẫn kiểm tra đẳng thức theo mức phí ứng viên. Điểm cổng để dựng AURC là 2 lần chỉ báo bằng chứng lỗi cộng 1 trừ độ tin cậy, cộng min(20 × |chênh lệch| / doanh số, 1). Nhánh bỏ cổng chỉ dùng số hạng cuối. Chấm rủi ro trên mọi điểm đồng hạng cùng lúc. Quyết định vận hành dùng quy tắc ưu tiên ABSTAIN, REVIEW rồi AUTO.
-- Phần tối ưu dùng nghiệm đỉnh chính xác trên lưới hữu hạn trong PyTorch. Không cần cvxpylayers hay PyEPO. Cách này chỉ áp dụng cho bài toán một quỹ với các mức vốn liệt kê được. Chưa có tối ưu liên kỳ hoặc cơ chế giao dịch tiền thật.
-
-## Cơ sở phương pháp
-
-Hàm mất mát dựa trên [Elmachtoub và Grigas](https://arxiv.org/abs/1710.08005). Bước cập nhật mức sai số tham khảo [Gibbs và Candès](https://arxiv.org/abs/2106.00170). Thuật toán dùng cửa sổ hữu hạn, chặn và đặt lại mức sai số mỗi kỳ. Mục tiêu 5% cần đánh giá thực nghiệm. Thư viện [EvidRoute](https://github.com/nhanlt2007/evidroute) kiểm tra trích dẫn và độ khớp. Quy tắc phí trong ledger.py là quy tắc mẫu tự xây dựng vì chưa có kho merchant-revenue-assurance-agent để đối chiếu.
+[Hướng dẫn dữ liệu](DATA.md) mô tả nhập SQLite chỉ đọc. Thư mục demo và tag baseline-v1 lưu lần chạy gốc. Mã trong checks/seeds.py phục vụ bản gốc. Đọc summary.json để tra commit, dấu vân tay mã, phiên bản thư viện và seed. Thời gian suy diễn thay đổi theo máy. Tệp audit.csv.gz và decisions.csv cho phép kiểm tra nguồn sai lệch và chi phí từng ngày.

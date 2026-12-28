@@ -46,3 +46,25 @@ class V2Tests(unittest.TestCase):
         f[True][275:]=111
         np.testing.assert_array_equal(x[:276],compact(f[True],days)[:276])
         self.assertEqual(prev,before())
+
+    def test_rolling_across_boundaries(self):
+        from checks.rolling import replay,metrics
+        rows=[dict(case="test",day=str(j),fold=j//30+1,y=32 if j in [29,30,59] else 10,
+                   point=10,upper=21,reserve=21,oracle=10) for j in range(60)]
+        record=replay(rows,cfg,"ROLL_MAX")
+        self.assertEqual(record[29]["violated"],1)
+        self.assertEqual(record[30]["reserve"],65)
+        self.assertEqual(record[59]["reserve"],21)
+        self.assertEqual(metrics(record,dict(cfg,test_days=60))["rolling_failed"],0)
+        rows[30]["y"]=80
+        self.assertEqual(replay(rows,cfg,"ROLL_MAX")[30]["violated"],1)
+
+    def test_rolling_no_lookahead(self):
+        from checks.rolling import replay
+        rows=[dict(case="test",day=str(j),fold=j//30+1,y=31,point=10,upper=16,
+                   reserve=16,oracle=31) for j in range(60)]
+        before=replay(rows,cfg,"ROLL")
+        rows[35]["y"]=1000
+        after=replay(rows,cfg,"ROLL")
+        self.assertEqual(before[35]["reserve"],after[35]["reserve"])
+        self.assertEqual(before[:35],after[:35])

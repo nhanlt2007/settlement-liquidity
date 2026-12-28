@@ -1,0 +1,2622 @@
+{
+  "base": {
+    "V2": {
+      "regret": 1.1563182556455258,
+      "cost": 27.90467135,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.5293159469720006,
+      "cost": 32.275808983333334,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "ROLL_MAX": {
+      "regret": 2.8168718720587793,
+      "cost": 46.463308983333334,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "MSE2": {
+      "regret": 1.1737475276329963,
+      "cost": 27.983027316666668,
+      "misses": 7,
+      "failed": 1,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 16,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.098439655708509,
+      "cost": 27.45850035,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.4437953358859545,
+      "cost": 30.392171349999998,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 78
+    },
+    "HARD": {
+      "regret": 2.680126479281366,
+      "cost": 40.32967135,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 78
+    },
+    "B1": {
+      "regret": 1.5403288348257131,
+      "cost": 45.99168148333334,
+      "misses": 119,
+      "failed": 8,
+      "counts": [
+        11,
+        19,
+        15,
+        15,
+        15,
+        11,
+        14,
+        19
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 21,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.1384576131755633,
+      "cost": 27.92790138333333,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 77,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.187574374909975,
+      "cost": 28.537669116666667,
+      "misses": 8,
+      "failed": 2,
+      "counts": [
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "rolling_failed": 58,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 1.9632637116994178,
+      "cost": 54.5711461,
+      "misses": 147,
+      "failed": 8,
+      "counts": [
+        14,
+        22,
+        16,
+        19,
+        20,
+        14,
+        20,
+        22
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 23,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.2074045261657373,
+      "cost": 28.929245683333335,
+      "misses": 10,
+      "failed": 4,
+      "counts": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "rolling_failed": 100,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.1533868881765417,
+      "cost": 28.0159774,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        3,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 68,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "ocr1": {
+    "V2": {
+      "regret": 1.158455174231589,
+      "cost": 27.885526166666665,
+      "misses": 7,
+      "failed": 1,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 27,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.7050985910140675,
+      "cost": 33.18149581666667,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 148
+    },
+    "ROLL_MAX": {
+      "regret": 3.681364312800224,
+      "cost": 51.30232915,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 148
+    },
+    "MSE2": {
+      "regret": 1.1672792885758634,
+      "cost": 27.883838016666665,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.0992403685382388,
+      "cost": 27.466833683333334,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.4605359805628504,
+      "cost": 30.448162483333334,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 87
+    },
+    "HARD": {
+      "regret": 2.7562275502177176,
+      "cost": 41.47732915,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 87
+    },
+    "B1": {
+      "regret": 1.531328590872434,
+      "cost": 45.873852,
+      "misses": 123,
+      "failed": 8,
+      "counts": [
+        11,
+        19,
+        16,
+        15,
+        15,
+        11,
+        15,
+        21
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 23,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.1490893985368487,
+      "cost": 27.9436085,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        2,
+        1,
+        0,
+        4,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 61,
+      "rolling_total": 211,
+      "rolling_max": 5,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.2017556090476411,
+      "cost": 28.714256916666667,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 85,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.004300979361479,
+      "cost": 55.67020003333334,
+      "misses": 144,
+      "failed": 8,
+      "counts": [
+        14,
+        22,
+        15,
+        19,
+        18,
+        16,
+        18,
+        22
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.20344849852474,
+      "cost": 28.810898466666668,
+      "misses": 9,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 68,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.1644463934607656,
+      "cost": 27.988305216666667,
+      "misses": 9,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 68,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "ocr3": {
+    "V2": {
+      "regret": 1.1624599774246624,
+      "cost": 27.946338016666665,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.5292678612353814,
+      "cost": 32.29247565,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "ROLL_MAX": {
+      "regret": 2.816787257372449,
+      "cost": 46.48414231666667,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "MSE2": {
+      "regret": 1.167468549856833,
+      "cost": 27.938004683333332,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.0970623265301682,
+      "cost": 27.40850035,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.4489518466853626,
+      "cost": 30.433838016666666,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 78
+    },
+    "HARD": {
+      "regret": 2.679672886652688,
+      "cost": 40.346338016666664,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 78
+    },
+    "B1": {
+      "regret": 1.538658225431811,
+      "cost": 45.87017648333333,
+      "misses": 123,
+      "failed": 8,
+      "counts": [
+        11,
+        18,
+        16,
+        16,
+        15,
+        12,
+        15,
+        20
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 22,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.186634112104349,
+      "cost": 28.311444633333334,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 53,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.214153007481448,
+      "cost": 28.798631716666666,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        2
+      ],
+      "rolling_failed": 84,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.0709778408662523,
+      "cost": 56.380791933333334,
+      "misses": 147,
+      "failed": 8,
+      "counts": [
+        13,
+        21,
+        16,
+        20,
+        18,
+        15,
+        21,
+        23
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.2105879350166757,
+      "cost": 28.4890813,
+      "misses": 11,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 102,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.1625289196567543,
+      "cost": 27.9904178,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 86,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "ocr5": {
+    "V2": {
+      "regret": 1.150793479223392,
+      "cost": 27.747311333333332,
+      "misses": 6,
+      "failed": 1,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 27,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.6255660070530238,
+      "cost": 32.04328098333333,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "ROLL_MAX": {
+      "regret": 3.3462848338995625,
+      "cost": 46.66411431666667,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "MSE2": {
+      "regret": 1.152852145807203,
+      "cost": 27.72478985,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.0897339515329163,
+      "cost": 27.375167016666666,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.3962233102247392,
+      "cost": 29.593280983333333,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 65
+    },
+    "HARD": {
+      "regret": 2.481344165041009,
+      "cost": 37.93911431666667,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 65
+    },
+    "B1": {
+      "regret": 1.5327764458641926,
+      "cost": 45.733185150000004,
+      "misses": 121,
+      "failed": 8,
+      "counts": [
+        11,
+        18,
+        16,
+        15,
+        15,
+        12,
+        15,
+        19
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 21,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.2078161949406687,
+      "cost": 28.641301866666666,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        2,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 62,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.2457670150048188,
+      "cost": 28.894800566666667,
+      "misses": 8,
+      "failed": 4,
+      "counts": [
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "rolling_failed": 69,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.009582461664143,
+      "cost": 55.6737245,
+      "misses": 143,
+      "failed": 8,
+      "counts": [
+        12,
+        20,
+        18,
+        18,
+        18,
+        15,
+        19,
+        23
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.2405402392898057,
+      "cost": 28.661054366666665,
+      "misses": 8,
+      "failed": 3,
+      "counts": [
+        2,
+        0,
+        0,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 79,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.167136681600598,
+      "cost": 28.132196916666665,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 94,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "number1": {
+    "V2": {
+      "regret": 1.158455174231589,
+      "cost": 27.885526166666665,
+      "misses": 7,
+      "failed": 1,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 27,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.7050985910140675,
+      "cost": 33.18149581666667,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 148
+    },
+    "ROLL_MAX": {
+      "regret": 3.681364312800224,
+      "cost": 51.30232915,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 148
+    },
+    "MSE2": {
+      "regret": 1.1672792885758634,
+      "cost": 27.883838016666665,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.0992403685382388,
+      "cost": 27.466833683333334,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.4605359805628504,
+      "cost": 30.448162483333334,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 87
+    },
+    "HARD": {
+      "regret": 2.7562275502177176,
+      "cost": 41.47732915,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 87
+    },
+    "B1": {
+      "regret": 1.531328590872434,
+      "cost": 45.873852,
+      "misses": 123,
+      "failed": 8,
+      "counts": [
+        11,
+        19,
+        16,
+        15,
+        15,
+        11,
+        15,
+        21
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 23,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.1490893985368487,
+      "cost": 27.9436085,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        2,
+        1,
+        0,
+        4,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 61,
+      "rolling_total": 211,
+      "rolling_max": 5,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.2017556090476411,
+      "cost": 28.714256916666667,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 85,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.004300979361479,
+      "cost": 55.67020003333334,
+      "misses": 144,
+      "failed": 8,
+      "counts": [
+        14,
+        22,
+        15,
+        19,
+        18,
+        16,
+        18,
+        22
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.20344849852474,
+      "cost": 28.810898466666668,
+      "misses": 9,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 68,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.1644463934607656,
+      "cost": 27.988305216666667,
+      "misses": 9,
+      "failed": 3,
+      "counts": [
+        1,
+        0,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 68,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "number3": {
+    "V2": {
+      "regret": 1.1624599774246624,
+      "cost": 27.946338016666665,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.5292678612353814,
+      "cost": 32.29247565,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "ROLL_MAX": {
+      "regret": 2.816787257372449,
+      "cost": 46.48414231666667,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "MSE2": {
+      "regret": 1.167468549856833,
+      "cost": 27.938004683333332,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.0970623265301682,
+      "cost": 27.40850035,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.4489518466853626,
+      "cost": 30.433838016666666,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 78
+    },
+    "HARD": {
+      "regret": 2.679672886652688,
+      "cost": 40.346338016666664,
+      "misses": 6,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 78
+    },
+    "B1": {
+      "regret": 1.538658225431811,
+      "cost": 45.87017648333333,
+      "misses": 123,
+      "failed": 8,
+      "counts": [
+        11,
+        18,
+        16,
+        16,
+        15,
+        12,
+        15,
+        20
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 22,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.186634112104349,
+      "cost": 28.311444633333334,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 53,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.214153007481448,
+      "cost": 28.798631716666666,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        2
+      ],
+      "rolling_failed": 84,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.0709778408662523,
+      "cost": 56.380791933333334,
+      "misses": 147,
+      "failed": 8,
+      "counts": [
+        13,
+        21,
+        16,
+        20,
+        18,
+        15,
+        21,
+        23
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.2105879350166757,
+      "cost": 28.4890813,
+      "misses": 11,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 102,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.1625289196567543,
+      "cost": 27.9904178,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 86,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "number5": {
+    "V2": {
+      "regret": 1.150793479223392,
+      "cost": 27.747311333333332,
+      "misses": 6,
+      "failed": 1,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 27,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 1.6255660070530238,
+      "cost": 32.04328098333333,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "ROLL_MAX": {
+      "regret": 3.3462848338995625,
+      "cost": 46.66411431666667,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 119
+    },
+    "MSE2": {
+      "regret": 1.152852145807203,
+      "cost": 27.72478985,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 6,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 1.0897339515329163,
+      "cost": 27.375167016666666,
+      "misses": 9,
+      "failed": 2,
+      "counts": [
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 1.3962233102247392,
+      "cost": 29.593280983333333,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 65
+    },
+    "HARD": {
+      "regret": 2.481344165041009,
+      "cost": 37.93911431666667,
+      "misses": 5,
+      "failed": 0,
+      "counts": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 65
+    },
+    "B1": {
+      "regret": 1.5327764458641926,
+      "cost": 45.733185150000004,
+      "misses": 121,
+      "failed": 8,
+      "counts": [
+        11,
+        18,
+        16,
+        15,
+        15,
+        12,
+        15,
+        19
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 21,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 1.2078161949406687,
+      "cost": 28.641301866666666,
+      "misses": 10,
+      "failed": 3,
+      "counts": [
+        2,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 62,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 1.2457670150048188,
+      "cost": 28.894800566666667,
+      "misses": 8,
+      "failed": 4,
+      "counts": [
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "rolling_failed": 69,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.009582461664143,
+      "cost": 55.6737245,
+      "misses": 143,
+      "failed": 8,
+      "counts": [
+        12,
+        20,
+        18,
+        18,
+        18,
+        15,
+        19,
+        23
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 1.2405402392898057,
+      "cost": 28.661054366666665,
+      "misses": 8,
+      "failed": 3,
+      "counts": [
+        2,
+        0,
+        0,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "rolling_failed": 79,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 1.167136681600598,
+      "cost": 28.132196916666665,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 94,
+      "rolling_total": 211,
+      "rolling_max": 4,
+      "guard_days": 0
+    }
+  },
+  "delay": {
+    "V2": {
+      "regret": 2.4111271703663983,
+      "cost": 36.24262615,
+      "misses": 9,
+      "failed": 1,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 11,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 3.235365637389702,
+      "cost": 43.20930345,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "ROLL_MAX": {
+      "regret": 5.779574554298717,
+      "cost": 63.52597011666666,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "MSE2": {
+      "regret": 2.406476680270054,
+      "cost": 36.17595948333334,
+      "misses": 9,
+      "failed": 1,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 11,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 2.119520043236812,
+      "cost": 33.9025333,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 81,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 3.073122103859701,
+      "cost": 41.74680345,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "HARD": {
+      "regret": 5.779574554298717,
+      "cost": 63.52597011666666,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "B1": {
+      "regret": 2.168528410336889,
+      "cost": 53.4456671,
+      "misses": 128,
+      "failed": 8,
+      "counts": [
+        12,
+        18,
+        15,
+        14,
+        16,
+        13,
+        17,
+        23
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 2.0904912284245336,
+      "cost": 32.81034616666667,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 41,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 2.1541525401196457,
+      "cost": 33.62701283333333,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 41,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.486016041786475,
+      "cost": 60.56613101666667,
+      "misses": 147,
+      "failed": 8,
+      "counts": [
+        15,
+        22,
+        15,
+        18,
+        18,
+        17,
+        20,
+        22
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 2.1643981538534733,
+      "cost": 33.5810894,
+      "misses": 12,
+      "failed": 4,
+      "counts": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "rolling_failed": 95,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 2.123484757470776,
+      "cost": 33.2061795,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 41,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    }
+  },
+  "joint": {
+    "V2": {
+      "regret": 2.4261595660845736,
+      "cost": 36.475959483333334,
+      "misses": 9,
+      "failed": 1,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 11,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 3.2330040308800134,
+      "cost": 43.33430345,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "ROLL_MAX": {
+      "regret": 5.783088586563965,
+      "cost": 63.65930345,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "MSE2": {
+      "regret": 2.4187645064840257,
+      "cost": 36.27179281666667,
+      "misses": 9,
+      "failed": 1,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 11,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 2.1198810445059104,
+      "cost": 33.93169996666666,
+      "misses": 12,
+      "failed": 3,
+      "counts": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 81,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 3.081153354328331,
+      "cost": 41.938470116666664,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "HARD": {
+      "regret": 5.783088586563965,
+      "cost": 63.65930345,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 206
+    },
+    "B1": {
+      "regret": 2.17532649146192,
+      "cost": 53.16241518333334,
+      "misses": 125,
+      "failed": 8,
+      "counts": [
+        12,
+        17,
+        15,
+        14,
+        16,
+        12,
+        17,
+        22
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 2.1892813264203994,
+      "cost": 33.9749051,
+      "misses": 11,
+      "failed": 3,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "rolling_failed": 48,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 2.273313750910113,
+      "cost": 34.78829771666667,
+      "misses": 11,
+      "failed": 2,
+      "counts": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.51009629444452,
+      "cost": 61.905218133333335,
+      "misses": 135,
+      "failed": 8,
+      "counts": [
+        10,
+        19,
+        18,
+        17,
+        16,
+        14,
+        18,
+        23
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 24,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 2.2940715653399466,
+      "cost": 35.06139098333333,
+      "misses": 11,
+      "failed": 3,
+      "counts": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 69,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 2.192159502744937,
+      "cost": 34.0709119,
+      "misses": 14,
+      "failed": 6,
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "rolling_failed": 146,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    }
+  },
+  "outage": {
+    "V2": {
+      "regret": 4.723587520518785,
+      "cost": 69.01353221666666,
+      "misses": 9,
+      "failed": 1,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 11,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ROLL": {
+      "regret": 5.4876523886077715,
+      "cost": 75.57187618333333,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 139
+    },
+    "ROLL_MAX": {
+      "regret": 6.3622547629005615,
+      "cost": 81.35937618333334,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 204
+    },
+    "MSE2": {
+      "regret": 4.726383840331641,
+      "cost": 68.98853221666667,
+      "misses": 9,
+      "failed": 1,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 11,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "ACI2": {
+      "regret": 3.1365443056171873,
+      "cost": 51.81634745,
+      "misses": 11,
+      "failed": 2,
+      "counts": [
+        3,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 51,
+      "rolling_total": 211,
+      "rolling_max": 3,
+      "guard_days": 0
+    },
+    "SAFE": {
+      "regret": 5.154983571037926,
+      "cost": 72.58437618333333,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 146
+    },
+    "HARD": {
+      "regret": 6.3622547629005615,
+      "cost": 81.35937618333334,
+      "misses": 8,
+      "failed": 0,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 0,
+      "rolling_total": 211,
+      "rolling_max": 1,
+      "guard_days": 215
+    },
+    "B1": {
+      "regret": 2.3206094708100524,
+      "cost": 68.93659153333334,
+      "misses": 124,
+      "failed": 8,
+      "counts": [
+        13,
+        18,
+        14,
+        15,
+        15,
+        13,
+        15,
+        21
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 22,
+      "guard_days": 0
+    },
+    "B2": {
+      "regret": 3.190294691452514,
+      "cost": 50.967562566666665,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 41,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "MSE": {
+      "regret": 3.247581037675339,
+      "cost": 52.446729233333336,
+      "misses": 10,
+      "failed": 2,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "rolling_failed": 41,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "SPO": {
+      "regret": 2.494080030413359,
+      "cost": 74.5106763,
+      "misses": 139,
+      "failed": 8,
+      "counts": [
+        15,
+        19,
+        14,
+        17,
+        19,
+        16,
+        17,
+        22
+      ],
+      "rolling_failed": 211,
+      "rolling_total": 211,
+      "rolling_max": 23,
+      "guard_days": 0
+    },
+    "FULL": {
+      "regret": 3.2612818319731587,
+      "cost": 53.130252416666664,
+      "misses": 12,
+      "failed": 4,
+      "counts": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "rolling_failed": 94,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    },
+    "RAW": {
+      "regret": 3.223864378565663,
+      "cost": 52.69670488333333,
+      "misses": 11,
+      "failed": 3,
+      "counts": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "rolling_failed": 64,
+      "rolling_total": 211,
+      "rolling_max": 2,
+      "guard_days": 0
+    }
+  }
+}

@@ -18,7 +18,8 @@ def main():
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     cfg=json.loads((root/"settings.json").read_text())
-    with (root/"holdout.csv").open("x",newline="") as f:
+    output = Path(sys.argv[1]) if len(sys.argv)>1 else root/"holdout.csv"
+    with output.open("x",newline="") as f:
         writer=None
         for seed in range(42001,42006):
             print(seed,flush=True)

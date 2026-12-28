@@ -13,3 +13,5 @@ demo/*
 !demo/decisions.csv
 !demo/seeds.csv
 !demo/dashboard.html
+replay-future/
+reruns/

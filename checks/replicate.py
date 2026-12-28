@@ -24,7 +24,8 @@ def main():
     torch.use_deterministic_algorithms(True)
     cfg = json.loads((root/"settings.json").read_text())
     names = ("FULL","MSE","V2","MSE2","ACI2","SAFE","HARD")
-    with (root/"replications.csv").open("x",newline="") as f:
+    output = Path(sys.argv[1]) if len(sys.argv)>1 else root/"replications.csv"
+    with output.open("x",newline="") as f:
         out = csv.writer(f)
         out.writerow(["data_seed","model_seed","method","regret","cost","violations",
                       "failed_windows","max_window","coverage","guard_days","fold_misses"])
