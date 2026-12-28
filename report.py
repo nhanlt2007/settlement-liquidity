@@ -67,8 +67,14 @@ def aggregate(rows,methods,cfg):
         windows[name] = [summarize(series[i:i+cfg["window"]],small)
                          for i in range(0,len(series),cfg["window"])]
         paired[name] = np.array([r["regret"] for r in series])
-    delta = {k:dict(mean=(paired["FULL"]-v).mean(),ci=interval(paired["FULL"]-v,idx))
-             for k,v in paired.items() if k!="FULL"}
+        summary[name]["failed_windows"] = sum(v["violation"]>=cfg["alpha"] for v in windows[name])
+        summary[name]["max_window"] = max(v["violation"] for v in windows[name])
+        summary[name]["guard_days"] = sum(r["guard_active"] for r in series)
+        summary[name]["bias"] = np.mean([r["point"]-r["y"] for r in series])
+        summary[name]["rmse"] = np.sqrt(np.mean([(r["point"]-r["y"])**2 for r in series]))
+        summary[name]["low_share"] = float(sum(r["regret"] for r in series if r["y"]<=5)/max(sum(paired[name]),1e-12))
+    delta = {k:dict(mean=(paired["V2"]-v).mean(),ci=interval(paired["V2"]-v,idx))
+             for k,v in paired.items() if k!="V2"}
     return dict(summary=summary,windows=windows,delta=delta)
 
 

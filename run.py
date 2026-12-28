@@ -30,6 +30,9 @@ def main():
         or cfg["calibration"]<100 or cfg["budget_million"]<=0 or cfg["step_million"]<=0
         or not 0<cfg["holding"]<cfg["shortage"]):
         raise ValueError("Invalid experimental settings")
+    if not (0<cfg["after_miss"]<=cfg["initial_alpha"]<.5 and 0<=cfg["shrink"]<=1
+            and cfg["window"]>0 and cfg["test_days"]>0 and cfg["spo_weight"]>=0):
+        raise ValueError("Invalid risk settings")
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     out = args.out

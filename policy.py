@@ -7,8 +7,17 @@ import lightgbm as lgb
 import numpy as np
 import torch
 from torch import nn
+from adaptive import compact, compact_fit, bound, guard
 
+NEW = {
+    "V2": (True, "ridge_spo", True),
+    "MSE2": (True, "ridge_mse", True),
+    "ACI2": (True, "ridge_spo", True),
+    "SAFE": (True, "ridge_spo", True),
+    "HARD": (True, "ridge_spo", True),
+}
 METHODS = {
+    **NEW,
     "B1": (False, "lgb", False),
     "B2": (False, "mse", True),
     "MSE": (True, "mse", True),
@@ -104,22 +113,38 @@ def evaluate(case,days,features,y,cfg):
     start = len(days)-cfg["test_days"]
     ncal, win = cfg["calibration"],cfg["window"]
     x = {k:design(v,y,days) for k,v in features.items()}
+    reduced = compact(features[True],days)
     result = []
     for fold,t in enumerate(range(start,len(days),win),1):
         end = t-ncal
         models = {}
         for method,(gate,loss,aci) in METHODS.items():
             key = gate,loss
+            small = method in NEW
+            hybrid = small and method!="ACI2"
+            rows = reduced if small else x[gate]
+            if small and key not in models:
+                weight = cfg["spo_weight"] if loss=="ridge_spo" else 0.
+                models[key] = compact_fit(rows,y,end,q,cfg,spo_plus,weight)
             if key not in models:
                 models[key] = fit(x[gate],y,end,loss,cfg)
             infer = models[key]
-            scores = np.maximum(0,y[end:t]-infer(x[gate][end:t])).tolist()
-            alpha = cfg["alpha"]
+            errors = (y[end:t]-infer(rows[end:t])).tolist()
+            scores = np.maximum(0,errors).tolist()
+            misses = 0
+            mode = {"HARD":"hard","SAFE":"prudent"}.get(method,"none")
+            alpha = cfg["initial_alpha"] if hybrid else cfg["alpha"]
             for j in range(t,t+win):
                 tic = perf_counter_ns()
-                point = float(infer(x[gate][j:j+1])[0])
-                upper = point+quantile(scores,alpha) if aci else 0.
-                reserve = float(allocate(point,upper,q,cfg))
+                point = float(infer(rows[j:j+1])[0])
+                effective = alpha
+                if hybrid:
+                    upper,effective = bound(point,errors,alpha,j-t,misses,cfg,quantile)
+                    floor = guard(upper,point,errors,misses,cfg,mode)
+                else:
+                    upper = point+quantile(scores,alpha) if aci else 0.
+                    floor = upper
+                reserve = float(allocate(point,floor,q,cfg))
                 elapsed = (perf_counter_ns()-tic)/1e6
                 actual = y[j]
                 cost = float(costs(actual,reserve,cfg))
@@ -128,12 +153,15 @@ def evaluate(case,days,features,y,cfg):
                 result.append(dict(case=case,method=method,fold=fold,day=days[j],
                     train_last=days[end-1],cal_first=days[end],origin=days[j-1],
                     y=actual,point=point,alpha=alpha if aci else None,
-                    upper=upper if aci else None,reserve=reserve,working=q[-1]-reserve,
+                    effective_alpha=effective if aci else None,misses_before=misses,
+                    floor=floor,guard_active=int(floor>upper),upper=upper if aci else None,reserve=reserve,working=q[-1]-reserve,
                     infeasible=int(upper>q[-1]),covered=covered,violated=int(actual>reserve),
                     shortage=max(0.,actual-reserve),cost=cost,oracle=best,
                     regret=(cost-best)/max(best,cfg["holding"]*cfg["step_million"]),
                     ms=elapsed))
+                misses += int(actual>reserve)
                 if aci:
+                    errors = errors[1:]+[actual-point]
                     scores = scores[1:]+[max(0.,actual-point)]
-                    alpha = float(np.clip(alpha+cfg["gamma"]*(cfg["alpha"]-(1-covered)),.01,.5))
+                    alpha = float(np.clip(alpha+cfg["gamma"]*((cfg["initial_alpha"] if hybrid else cfg["alpha"])-(1-covered)),.01,.5))
     return result
