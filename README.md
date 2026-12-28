@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V6 — Điều chỉnh dự phòng sau lần thiếu vốn
+
+[Báo cáo V6](v6/README.md) · [Đợt chính](v6/results/test/summary.csv) · [Đợt bổ sung](v6/results/safety/summary.csv) · [Dashboard tải về để mở ngoại tuyến](v6/results/comparison.html)
+
+Trên 40 chuỗi mô phỏng mới với lịch thu gốc, V6 giảm regret so với V5 lần lượt 2,95% và 2,93% trong hai đợt. V6 đạt 4.198/4.220 cửa sổ ở đợt chính và 4.220/4.220 cửa sổ ở đợt bổ sung. **Chưa đạt đồng thời cả hai mục tiêu.** Regret vẫn cao hơn MSE gốc 11,30% và 7,88%. Các báo cáo V5 trở về trước dùng những chuỗi khác.
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v6/run.sh reruns/v6` sau khi cài môi trường.
+
 ## V5 — Dự báo và dự phòng cơ sở
 
 [Báo cáo V5](v5/README.md) · [Bảng kết quả](v5/results/test/summary.csv) · [Từng cửa sổ trượt](v5/results/test/windows.csv) · [Dashboard tải về để mở ngoại tuyến](v5/results/test/comparison.html)

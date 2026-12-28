@@ -26,7 +26,9 @@ def summarize(rows):
 
 def main(out):
     meta = json.loads((out/'manifest.json').read_text())
-    seeds = list(range(61001,61021))
+    safety = 'v6/safety.py' in meta['sha256']
+    seeds = list(range(62001,62021)) if safety else list(range(61001,61021))
+    primary = 'CAP' if safety else 'V6'
     assert meta['seeds']==seeds and meta['source']=='synthetic' and meta['scenario']=='same'
     for path,digest in meta['sha256'].items():
         assert hashlib.sha256((Path(__file__).resolve().parents[1]/path).read_bytes()).hexdigest()==digest
@@ -35,6 +37,8 @@ def main(out):
         for row in csv.DictReader(f):
             traces[row['method']][int(row['seed'])].append(row)
     methods = ['MSE','V5','V6','STRICT','FLAT','NO_DISCOUNT','LEAN','JOINT','COST','BASE']
+    if safety:
+        methods = ['MSE','V5','V6','CAP','RELAX','HARD']
     assert set(traces)==set(methods)
     total, individual, windows, pairs, events = [],[],[],[],[]
     for method in methods:
@@ -49,6 +53,19 @@ def main(out):
                 assert 0<=float(r['p_low_v5'])<=1
                 if method not in ('JOINT','COST','MSE'):
                     assert r['q0']==ref['q0'] and r['point']==ref['point']
+            if safety and method in ('CAP','RELAX','HARD'):
+                for r,v6 in zip(rows,traces['V6'][seed],strict=True):
+                    if not int(r['remaining']):
+                        continue
+                    q = int(r['reserve'])
+                    floor = int(v6['q1'])
+                    assert q>=floor and len({r['q'+str(k)] for k in range(1,6)})==1
+                    if method=='HARD':
+                        assert q==65
+                    else:
+                        level = .00005 if method=='CAP' else .0002
+                        assert q==65 or float(r['survival'])<=level
+                        assert q==floor or float(r['prior_survival'])>level
             individual.append(dict(method=method,seed=seed,**summarize(rows)))
             misses = [int(r['violated']) for r in rows]
             for i,n in enumerate(counts(misses)):
@@ -64,14 +81,14 @@ def main(out):
                                    remaining=r['remaining'],p_low_v5=r['p_low_v5']))
                 prev = i
         total.append(dict(method=method,**summarize(combined)))
-    draws = np.random.default_rng(61234).integers(0,len(seeds),size=(10000,len(seeds)))
+    draws = np.random.default_rng(62234 if safety else 61234).integers(0,len(seeds),size=(10000,len(seeds)))
     for ref in methods:
-        if ref=='V6':
+        if ref==primary:
             continue
         for metric in ('regret','reserve','cost','extra','failed','repeats','low_regret','low_extra'):
             def values(model):
                 return np.array([r[metric] for r in individual if r['method']==model])
-            delta = values('V6')-values(ref)
+            delta = values(primary)-values(ref)
             lo,hi = np.quantile(delta[draws].mean(1),[.025,.975])
             pairs.append(dict(reference=ref,metric=metric,difference=delta.mean(),low=lo,high=hi,
                               wins=int((delta<0).sum()),ties=int((delta==0).sum()),paths=len(delta)))
