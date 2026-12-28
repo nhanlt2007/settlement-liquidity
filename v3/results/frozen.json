@@ -1,0 +1,35 @@
+{
+  "BLEND": {
+    "weight": 0.2,
+    "base": 2.2,
+    "guard": 3.75,
+    "tilt": 0.0,
+    "regret": 1.5582144560008364,
+    "cost": 33.49752757555555,
+    "misses": 38,
+    "failed": 0,
+    "worst": 1
+  },
+  "FRONTIER": {
+    "weight": 0.2,
+    "base": 2.35,
+    "guard": 3.25,
+    "tilt": 0.3,
+    "regret": 1.4630049623490438,
+    "cost": 32.89638651888889,
+    "misses": 36,
+    "failed": 0,
+    "worst": 1
+  },
+  "ECON": {
+    "weight": 0.2,
+    "base": 1.45,
+    "guard": 1.9,
+    "tilt": 0.3,
+    "regret": 1.1671191985182259,
+    "cost": 30.142573646666666,
+    "misses": 176,
+    "failed": 1230,
+    "worst": 6
+  }
+}
