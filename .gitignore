@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.sqlite*
+*.whl
+.env*
+run/
+replay/
+external-run/
+demo/*
+!demo/summary.json
+!demo/decisions.csv
+!demo/seeds.csv
+!demo/dashboard.html

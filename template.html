@@ -1,0 +1,60 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối soát và thanh khoản • Kiểm định theo thời gian</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#102e39;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1180px;margin:auto;padding:24px}header{background:#103541;color:white}h1{font-size:clamp(25px,4vw,38px);margin:12px 0 3px;line-height:1.18;letter-spacing:-1px}h2{font-size:18px;margin:0 0 8px}header small{color:#9ce0d5;font-weight:700;letter-spacing:1.4px}header p{margin:8px 0;color:#c3dbe0}select{display:block;padding:10px 30px 10px 12px;border:1px solid #a4b9c0;background:white;border-radius:6px;font:inherit;font-weight:600;color:#103541;width:100%}label{font-size:14px;display:block}nav,.cards,.pair{display:grid;gap:16px;margin-bottom:16px}nav{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(4,1fr)}.pair{grid-template-columns:1.65fr 1fr}.pair section{margin:0}section,article{padding:20px;background:#fff;border:1px solid #dce4e7;border-radius:10px;margin-bottom:16px;min-width:0}article{margin:0}strong{display:block;font-size:28px;font-weight:620;margin:4px 0;color:#09685d}small,.sub{color:#526971;font-size:13px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid #e4eaec;padding:9px}td:first-child,th:first-child{text-align:left}th{color:#48616a;background:#f4f7f8;font-weight:600}.active{background:#e3f5f1}.hot{color:#b74625;font-weight:650}svg{width:100%;display:block}svg text{font-size:12px;fill:#506974}p{margin:7px 0}.key{display:inline-block;width:12px;height:3px;vertical-align:middle;margin:0 5px 0 8px}aside{padding:12px 18px;border-left:4px solid #d99a4a;background:#fff7e8;margin-bottom:16px}input{width:100%;accent-color:#087c70}footer{color:#526971;overflow-wrap:anywhere}details{margin-top:10px}summary{cursor:pointer;font-weight:600}@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}.pair,nav{grid-template-columns:1fr}main,header>div{padding:14px}section,article{padding:13px}.cards,.pair{gap:9px}strong{font-size:23px}}@media print{section,article{break-inside:avoid}.scroll{overflow:visible}table{font-size:10px}td,th{padding:4px}}
+</style>
+<header><div><small id="tag"></small><h1>Đối soát giao dịch và dự phòng thanh khoản</h1><p id="info"></p></div></header>
+<main><nav><label>Kịch bản<select id="sc"></select></label><label>Phương pháp<select id="method"></select></label></nav>
+<div id="cards" class="cards"></div><aside id="note"></aside>
+<div class="pair"><section><h2>Dự phòng theo ngày</h2><div id="chart"></div><input aria-label="Chọn ngày" type="range" min="0" id="day"><p class="sub" id="detail"></p></section>
+<section><h2>Tỷ lệ thiếu vốn từng cửa sổ</h2><div id="bars"></div><p id="exceed" class="sub"></p></section></div>
+<section><h2>So sánh trên cùng các ngày kiểm định</h2><div class="scroll" id="comparison"></div><p class="sub">Regret được chuẩn hóa theo chi phí tối ưu khi biết trước nhu cầu, có sàn một bước chi phí. Δ là FULL trừ từng phương pháp. Giá trị âm có lợi cho FULL. Độ trễ tính bằng ms cho một quyết định, chưa gồm đọc dữ liệu và đối soát.</p></section>
+<section><h2>Chi phí tích lũy</h2><div id="cost"></div></section>
+<div class="pair"><section><h2>Đối soát tại ngày chốt sổ</h2><div id="metrics" class="scroll"></div><p class="sub">F1 thô chấm cờ sai lệch trước khi từ chối. F1 REVIEW tính cả lỗi bị chuyển sang ABSTAIN trong mẫu số recall. Rủi ro là tỷ lệ giao dịch lệch hoặc bằng chứng sai trong tập được nhận.</p></section>
+<section><h2>Rủi ro theo tỷ lệ nhận</h2><div id="risk"></div><p class="sub">Trục ngang là tỷ lệ nhận từ 0 đến 100%. Các điểm đồng hạng được nhận cùng lúc. AURC càng thấp càng tốt.</p></section></div>
+<section id="samples"><h2>Truy vết theo lý do xử lý</h2><div class="scroll" id="audit"></div><p class="sub">Một ví dụ mỗi lý do từ audit.csv.gz. Số chênh lệch tính theo mức phí trích xuất, chỉ dùng chẩn đoán với ABSTAIN.</p></section>
+<section><h2>Từng cửa sổ kiểm định</h2><div class="scroll" id="folds"></div><p class="sub" id="uncertainty"></p></section>
+<footer id="meta"></footer></main>
+<script>
+const D=/*SUMMARY*/,S=/*SERIES*/,M=D.meta,C=M.cfg,$=x=>document.getElementById(x),
+cases={base:"Chuẩn",ocr1:"Lỗi OCR 1%",ocr3:"Lỗi OCR 3%",ocr5:"Lỗi OCR 5%",number1:"Sai số sinh 1%",number3:"Sai số sinh 3%",number5:"Sai số sinh 5%",delay:"Trễ một phần",joint:"Trễ và lỗi OCR 5%",outage:"Trễ toàn bộ một ngày"},
+methods={B1:"B1 · Quy tắc + LightGBM",B2:"B2 · MSE + ACI, bỏ cổng",MSE:"MSE · Có cổng + MSE + ACI",SPO:"SPO · Có cổng + SPO+",FULL:"FULL · Có cổng + SPO+ + ACI",RAW:"RAW · SPO+ + ACI, bỏ cổng"},
+num=(v,d=3)=>v==null?"—":v.toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d}),
+pct=v=>v==null?"—":num(100*v,2)+"%",ci=(arr,f=pct)=>arr?"["+arr.map(x=>f(x)).join(" – ")+"]":"—",
+teal="#00796b",orange="#cf652b",blue="#3564ad",gray="#78939c";
+function table(id,head,rows,active=""){ $(id).innerHTML="<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>'<tr class="'+(r[0]===active?"active":"")+'">'+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>" }
+function chart(id,lines,labels,width=640,h=200){
+let max=Math.max(.00001,...lines.flatMap(l=>l[2].map(r=>r[1])))*1.06,X=x=>49+(width-64)*x,Y=y=>h-25-(h-40)*y/max;
+let html='<svg viewBox="0 0 '+width+' '+h+'" role="img" aria-label="'+lines.map(l=>l[0]).join(", ")+'">';
+for(let i=0;i<=4;i++){let y=Y(max*i/4);html+='<path stroke="#dae5e9" d="M49 '+y+' H'+(width-15)+'"/><text x="43" y="'+(y+4)+'" text-anchor="end">'+num(max*i/4,max<1?2:max<10?1:0)+'</text>'}
+for(let [label,color,points] of lines)html+='<polyline stroke="'+color+'" stroke-width="1.8" fill="none" points="'+points.map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
+html+='<text x="49" y="'+(h-4)+'">'+labels[0]+'</text><text x="'+(width-15)+'" text-anchor="end" y="'+(h-4)+'">'+labels[1]+'</text></svg>';
+$(id).innerHTML=html+'<div class="sub">'+lines.map(l=>'<span class="key" style="background:'+l[1]+'"></span>'+l[0]).join(" ")+'</div>'}
+for(let [id,options] of [["sc",cases],["method",methods]])for(let [k,v] of Object.entries(options))$(id).add(new Option(v,k));
+$("method").value="FULL";$("tag").textContent="KIỂM ĐỊNH THEO THỜI GIAN   /   "+(M.source=="synthetic"?"DỮ LIỆU MÔ PHỎNG":"DỮ LIỆU NHẬP NGOÀI");
+$("info").textContent=num(M.records,0)+" giao dịch trong "+M.days+" ngày. Kiểm định từ "+M.test_from+" đến "+M.test_to+".";
+$("day").max=C.test_days-1;$("day").value=C.test_days-1;
+function detail(){let a=S[$("sc").value][$("method").value][+$("day").value];$("detail").textContent=a[0]+"   •   Nhu cầu "+num(a[1],2)+"   •   Dự báo "+num(a[2],2)+"   •   Cận trên "+num(a[3],2)+"   •   Dự phòng "+num(a[4],2)+" triệu đồng"}
+function render(){
+let k=$("sc").value,m=$("method").value,r=D.results[k],s=r.summary[m],w=r.windows[m],a=S[k][m],g=r.gate,u=r.raw;
+$("cards").innerHTML=[["Regret trung bình",num(s.mean),ci(s.regret_ci,num)],["Ngày thiếu vốn",pct(s.violation),s.violations+" / "+s.n+" ngày"],["Độ phủ cận trên",pct(s.coverage),ci(s.coverage_ci)],["Cận vượt ngân sách",s.coverage==null?"—":s.infeasible,s.coverage==null?"Dự báo điểm":"Ngân sách "+C.budget_million+" triệu đồng"]].map(t=>"<article>"+t[0]+"<strong>"+t[1]+"</strong><small>"+t[2]+"</small></article>").join("");
+let count=w.filter(z=>z.violation>C.alpha).length;
+$("note").textContent="Khoảng 95% của tỷ lệ thiếu vốn là "+ci(s.violation_ci)+". Có "+count+"/"+w.length+" cửa sổ vượt mốc "+pct(C.alpha)+". "+(k=="base"?"Mốc này dùng để đánh giá trên kịch bản chuẩn.":"Đây là kiểm định độ nhạy.")+" "+num(g.injected,0)+" giao dịch được thêm lỗi trích xuất hoặc sai số.";
+let points=i=>a.map((v,j)=>[j/(a.length-1),v[i]]),labels=[a[0][0],a.at(-1)[0]],lines=[["Nhu cầu (triệu đồng)",blue,points(1)],["Dự phòng",teal,points(4)]];
+if(s.coverage!=null)lines.push(["Cận trên",orange,points(3)]);
+chart("chart",lines,labels);detail();
+let scale=Math.max(C.alpha,...w.map(z=>z.violation));
+$("bars").innerHTML=w.map((z,i)=>'<div style="display:grid;grid-template-columns:34px 1fr 70px;gap:6px;align-items:center;margin:5px 0"><small>K'+(i+1)+'</small><div style="background:#eff3f4;height:10px"><div style="height:100%;background:'+(z.violation>C.alpha?orange:teal)+';width:'+z.violation/scale*100+'%"></div></div><small style="text-align:right">'+pct(z.violation)+'</small></div>').join("");
+$("exceed").textContent="Mỗi cửa sổ gồm "+C.window+" ngày. Màu cam đánh dấu cửa sổ vượt mốc.";
+table("comparison",["Mô hình","Regret TB","p95","TB 5% cao nhất","Thiếu vốn","Độ phủ","Δ [95%]","p50 / p95"],Object.entries(r.summary).map(([n,v])=>[n,num(v.mean),num(v.p95),num(v.tail),pct(v.violation),pct(v.coverage),r.delta[n]?num(r.delta[n].mean)+" "+ci(r.delta[n].ci,num):"—",num(v.p50_ms)+" / "+num(v.p95_ms)]),m);
+function cum(j){let total=0;return points(j).map(([x,v])=>[x,total+=v])}
+chart("cost",[[m+" (đơn vị chi phí)",teal,cum(5)],["Biết trước nhu cầu",gray,cum(6)]],labels,900,176);
+table("metrics",["Chỉ số","Qua cổng","Bỏ cổng"],[["Tự động","auto"],["ABSTAIN","abstain"],["REVIEW","review"],["Precision thô","precision"],["Recall thô","recall"],["F1 thô","f1"],["F1 REVIEW","review_f1"],["Từ chối khi thiếu nguồn","missing_rejected"],["Từ chối khi chứng cứ sai","invalid_rejected"],["Rủi ro tự động","auto_risk"],["AURC","aurc"],["p50 (ms)","p50"],["p95 (ms)","p95"]].map(([label,key])=>[label,...[g,u].map(v=>["aurc","p50","p95"].includes(key)?num(v[key],6):pct(v[key]))]));
+chart("risk",[["Qua cổng",teal,g.curve],["Bỏ cổng",orange,u.curve]],["0%","100%"],360,235);
+$("samples").hidden=!r.samples;if(r.samples)table("audit",["Mã","Ngày","Điều khoản","Trạng thái","Lý do","Chênh (đ)"],Object.values(r.samples).map(row=>row.map(x=>x||"—")));
+table("folds",["Kỳ","Từ ngày","Đến ngày","Thiếu vốn [95%]","Độ phủ","Cận vượt vốn","Regret TB","Thiếu TB (triệu đ)"],w.map((v,i)=>[i+1,a[i*C.window][0],a[(i+1)*C.window-1][0],pct(v.violation)+" "+ci(v.violation_ci),pct(v.coverage),v.coverage==null?"—":v.infeasible,num(v.mean),num(v.shortage)]));
+$("uncertainty").textContent="Khoảng phân vị bootstrap 95% theo khối vòng "+C.block+" ngày, "+C.bootstrap+" lần. Cửa sổ ngắn hoặc không có sự kiện có thể cho khoảng quá hẹp. Không dùng làm bảo đảm an toàn.";
+$("meta").textContent="Bản chụp từ summary.json và series.json. Seed "+C.seed+" · α "+C.alpha+" · γ "+C.gamma+" · SHA-256 dữ liệu "+M.data_sha256;
+}
+$("sc").onchange=$("method").onchange=render;$("day").oninput=detail;render();
+</script></html>

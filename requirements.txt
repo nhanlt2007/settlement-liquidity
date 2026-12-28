@@ -1,0 +1,5 @@
+numpy==2.5.5
+scipy==1.18.1
+torch==2.16.0
+lightgbm==4.7.0
+evidroute==1.7.0

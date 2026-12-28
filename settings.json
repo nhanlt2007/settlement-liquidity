@@ -1,0 +1,7 @@
+{
+  "seed": 20261228, "days": 720, "transactions_per_day": 96,
+  "test_days": 240, "window": 30, "calibration": 120,
+  "alpha": 0.05, "gamma": 0.01, "min_conf": 0.90, "tolerance_vnd": 1,
+  "budget_million": 65, "step_million": 1, "holding": 1, "shortage": 12,
+  "epochs": 110, "anchor": 0.10, "bootstrap": 2000, "block": 7
+}
