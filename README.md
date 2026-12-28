@@ -1,5 +1,13 @@
 # Đối soát giao dịch và dự phòng thanh khoản
 
+## V12 — Dự phòng khi thông tin báo trước không hoàn hảo
+
+[Báo cáo V12](v12/README.md) · [Tổng hợp năm kịch bản](v12/results/test/overview.csv) · [Giao thức](v12/PROTOCOL.md) · [Dashboard ngoại tuyến](v12/results/test/comparison.html)
+
+Trên 20 chuỗi mô phỏng mới, V12 giảm regret 11,01–25,78% so với MSE gốc ở bốn kịch bản có hủy đơn, điều chỉnh chi và trễ chứng từ. **16.880/16.880 cửa sổ có tỷ lệ thiếu dưới 5%.** V12 giả định có thể nhận thông tin trước cho tối đa 32 đơn và 3 khoản chi. Khi giới hạn ở 12 đơn như V11, mức giảm regret không còn ổn định. MSE_INFO nhận thêm thông tin có regret thấp hơn V12 ở mức nhiễu chuẩn nhưng trượt 1.349 cửa sổ.
+
+Chạy lại bằng `PYTHON="$PWD/.venv/bin/python" sh v12/run.sh reruns/v12`.
+
 ## V11 — Lịch chi và đơn hàng đã chốt
 
 [Báo cáo V11](v11/README.md) · [Dòng tiền gốc](v11/results/test/original/summary.csv) · [Lịch chi mô phỏng](v11/results/test/scheduled/summary.csv) · [Dashboard ngoại tuyến](v11/results/test/comparison.html)
