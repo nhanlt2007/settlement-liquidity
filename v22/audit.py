@@ -14,14 +14,24 @@ CASES = tuple(SETTINGS)
 METHODS = ('MSE','MSE_INFO','V20','V21','ECON','TAIL','CONTROL','V22','SAFE','LEAN','OPEN')
 
 
+def cohort(out):
+    from v22 import guard
+    meta = json.loads((out/'manifest.json').read_text())
+    name = meta['primary']
+    assert name in ('V22','V22G')
+    seeds,methods = (TEST,METHODS) if name=='V22' else (guard.TEST,guard.METHODS)
+    assert meta['seeds']==list(seeds)
+    return seeds,methods,name
+
+
 def read(out):
     meta = json.loads((out/'manifest.json').read_text())
-    assert meta['primary']=='V22' and meta['seeds']==list(TEST)
+    seeds,methods,name = cohort(out)
     assert meta['cases']=={k:list(v) for k,v in SETTINGS.items()} and meta['source']=='synthetic'
     for path,digest in meta['sha256'].items():
         assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
-    targets = np.empty((8,len(TEST),240))
-    q = np.empty((len(METHODS),*targets.shape),np.int16)
+    targets = np.empty((8,len(seeds),240))
+    q = np.empty((len(methods),*targets.shape),np.int16)
     base,n = np.empty_like(q),np.empty_like(q)
     point = np.empty_like(q,dtype=float)
     upper = np.empty((2,*targets.shape))
@@ -29,8 +39,8 @@ def read(out):
         with gzip.open(out/case/'daily.csv.gz','rt') as f:
             reader = csv.reader(f)
             assert next(reader)==FIELDS
-            for i,seed in enumerate(TEST):
-                for k,method in enumerate(METHODS):
+            for i,seed in enumerate(seeds):
+                for k,method in enumerate(methods):
                     last = -30
                     for t in range(240):
                         s,m,day,y,b,a,h,p,u = next(reader)
@@ -55,8 +65,9 @@ def read(out):
         i,j = CASES.index(a),CASES.index(b)
         for v in (targets,q[0],point[0],upper[0]):
             np.testing.assert_array_equal(v[i],v[j])
-    assert (point[[2,3,4,6]]==point[2]).all()
-    assert (point[[5,7,8,9,10]]==point[5]).all()
+    if name=='V22':
+        assert (point[[2,3,4,6]]==point[2]).all()
+        assert (point[[5,7,8,9,10]]==point[5]).all()
     return targets,q,base,n,point,upper
 
 
@@ -76,25 +87,26 @@ def rolling(indicator):
 
 
 def main(out):
+    seeds,methods,primary = cohort(out)
     y,q,base,n,point,upper = read(out)
     cost,regret = outcomes(y,q)
     error = point-y
     misses = y>q
     windows = rolling(misses)
     coverage = rolling(y<=upper)
-    assert windows.shape==(len(METHODS),8,len(TEST),211)
+    assert windows.shape==(len(methods),8,len(seeds),211)
     for file,series,flags in [('windows',windows,misses),('covered_days',coverage,y<=upper)]:
         with gzip.open(out/(file+'.csv.gz'),'wt',newline='') as f:
             w = csv.writer(f,lineterminator='\n')
             w.writerow(['method','case','seed',*['start_'+str(i) for i in range(211)]])
-            for k,method in enumerate(METHODS[:len(series)]):
+            for k,method in enumerate(methods[:len(series)]):
                 for j,case in enumerate(CASES):
-                    for i,seed in enumerate(TEST):
+                    for i,seed in enumerate(seeds):
                         np.testing.assert_array_equal(series[k,j,i],counts(flags[k,j,i]))
                         w.writerow([method,case,seed,*series[k,j,i]])
-    draws = np.random.default_rng(221234).integers(0,len(TEST),(10000,len(TEST)))
+    draws = np.random.default_rng(221234).integers(0,len(seeds),(10000,len(seeds)))
     rows,paired = [],[]
-    for k,method in enumerate(METHODS):
+    for k,method in enumerate(methods):
         for j,case in enumerate((*CASES,'pooled')):
             s = slice(None) if case=='pooled' else slice(j,j+1)
             w = windows[k,s]
@@ -117,8 +129,8 @@ def main(out):
                 row[label] = v.mean()
                 row[label+'_delta'] = v.mean()-vals[0,s].mean() if k else 0.
                 row[label+'_change'] = v.mean()/vals[0,s].mean()-1 if k else 0.
-                if method=='V22':
-                    for i,ref in enumerate(METHODS):
+                if method==primary:
+                    for i,ref in enumerate(methods):
                         if i==k:
                             continue
                         diff = v-vals[i,s].mean(axis=(0,2))

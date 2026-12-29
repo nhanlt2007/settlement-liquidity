@@ -5,7 +5,7 @@ from itertools import islice
 from math import ceil,floor,fsum,isclose
 from pathlib import Path
 import sys
-from v22.audit import METHODS,CASES,TEST
+from v22.audit import cohort,CASES
 
 
 def scalar(y,q):
@@ -17,15 +17,16 @@ def scalar(y,q):
 
 
 def verify(out):
+    seeds,methods,_ = cohort(out)
     with (out/'summary.csv').open() as f:
         reported = {(r['method'],r['case']):r for r in csv.DictReader(f)}
     for case in CASES:
-        totals = {m:[] for m in METHODS}
+        totals = {m:[] for m in methods}
         with gzip.open(out/case/'daily.csv.gz','rt') as f:
             stream = csv.reader(f)
             next(stream)
-            for seed in TEST:
-                for m in METHODS:
+            for seed in seeds:
+                for m in methods:
                     path = list(islice(stream,240))
                     assert len(path)==240
                     daily = []
@@ -37,17 +38,17 @@ def verify(out):
                                       int(y<=float(row[8])) if row[8] else 0))
                     totals[m].append([fsum(v) for v in zip(*daily)])
             assert next(stream,None) is None
-        for m in METHODS:
+        for m in methods:
             summary = reported[m,case]
             labels = ['cost','regret','mae','mse','bias','daily_violation','aci_coverage']
             for k,v in zip(labels,zip(*totals[m]),strict=True):
                 if k=='aci_coverage' and not m.startswith('MSE'):
                     assert summary[k]==''
                     continue
-                assert isclose(fsum(v)/len(TEST)/240,float(summary[k]),abs_tol=1e-11,rel_tol=1e-12),(m,case,k)
+                assert isclose(fsum(v)/len(seeds)/240,float(summary[k]),abs_tol=1e-11,rel_tol=1e-12),(m,case,k)
             assert isclose(float(summary['rmse'])**2,float(summary['mse']),rel_tol=1e-12)
             assert isclose(sum(float(summary[k]) for k in ('base','extra','penalty')),float(summary['cost']))
-        print(case,len(METHODS)*240*len(TEST),'rows verified',flush=True)
+        print(case,len(methods)*240*len(seeds),'rows verified',flush=True)
 
 
 if __name__=='__main__':

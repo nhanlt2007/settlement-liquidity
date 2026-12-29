@@ -55,3 +55,18 @@ class Calibration(unittest.TestCase):
             self.assertEqual(a[0],b[0])
             for x,z in zip(a[1:],b[1:],strict=True):
                 np.testing.assert_allclose(x[:102],z[:102],rtol=0,atol=1e-10)
+
+    def test_confirmation_separation_and_tail(self):
+        from v22.guard import TEST as SECOND,pooled,guarded
+        self.assertFalse(set(SECOND)&(set(DEV)|set(TEST)))
+        d,y = scenario(source(FIT[-1])[3],FIT[-1],'mild')
+        from v22.model import inputs
+        p,x = inputs(d)
+        raw = adjust(p,x,load()['slopes'])
+        mid = pooled(p,x)
+        self.assertTrue((mid>=np.minimum(p,raw)-1e-14).all())
+        self.assertTrue((mid<=np.maximum(p,raw)+1e-14).all())
+        before = list(guarded(d,y[-240:]))[-1]
+        y[-80:] = 99.
+        after = list(guarded(d,y[-240:]))[-1]
+        np.testing.assert_array_equal(before[2][:161],after[2][:161])

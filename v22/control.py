@@ -9,12 +9,12 @@ from v3.paths import initialize,CFG
 from ledger import replay
 from policy import evaluate
 from checks.replicate import Skip
-from v22.validate import TEST
+from v22.audit import cohort
 
 
 def main(out):
     initialize()
-    seed = TEST[0]
+    seed = cohort(out)[0][0]
     days,batches,labels,data = source(seed)
     x = replay(batches,labels,480,'base',CFG,Skip())[0]
     for case in CASES:
