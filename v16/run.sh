@@ -36,4 +36,7 @@ PY
 "$PYTHON" -B -m v16.aggregate "$out/test"
 "$PYTHON" -B -m v16.diagnose "$out/test"
 "$PYTHON" -B -m v16.recheck "$out/test"
+"$PYTHON" -B -m v16.confirm "$out/confirm"
+"$PYTHON" -B -m v16.audit_confirm "$out/confirm"
+"$PYTHON" -B -m v16.recheck_confirm "$out/confirm"
 "$PYTHON" -B -m v16.report "$out/test"
