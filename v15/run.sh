@@ -33,5 +33,6 @@ PY
 "$PYTHON" -B -m v15.validate "$out/test" "$out/inputs"
 "$PYTHON" -B -m v15.audit "$out/test"
 "$PYTHON" -B -m v15.aggregate "$out/test"
+"$PYTHON" -B -m v15.diagnose "$out/test"
 "$PYTHON" -B -m v15.recheck "$out/test"
 "$PYTHON" -B -m v15.report "$out/test"
