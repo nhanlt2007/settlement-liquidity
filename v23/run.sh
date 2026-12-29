@@ -33,6 +33,7 @@ PY
 "$PYTHON" -B -m v23.tail "$out/inputs" "$out/test"
 "$PYTHON" -B -m v23.audit "$out/test"
 "$PYTHON" -B -m v23.verify "$out/test"
+"$PYTHON" -B -m v23.diagnostic "$out/inputs" "$out/test"
 "$PYTHON" -B -m v23.recheck "$out/test"
 "$PYTHON" -B -m v23.control "$out/test"
 "$PYTHON" -B -m v23.evidence "$out"
