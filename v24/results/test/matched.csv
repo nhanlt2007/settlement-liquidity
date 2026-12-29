@@ -1,0 +1,10 @@
+case,days,matched_protected,different_state,lower,higher,equal,delta_total,delta_matched
+clean,96000,15140,0,0,0,15140,0,0
+mild,96000,15196,0,0,0,15196,0,0
+standard,96000,15005,0,0,0,15005,0,0
+severe,96000,15657,0,0,0,15657,0,0
+shift,96000,15565,0,0,0,15565,0,0
+merchant,96000,14911,0,0,0,14911,0,0
+outage,96000,15185,0,0,0,15185,0,0
+joint,96000,15145,0,0,0,15145,0,0
+pooled,768000,121804,0,0,0,121804,0,0

@@ -39,3 +39,5 @@ PY
 "$PYTHON" -B -m v24.evidence "$out"
 "$PYTHON" -B -m v24.report "$out/test"
 "$PYTHON" -B -m v24.chart "$out/test"
+"$PYTHON" -B -m v24.compare "$out/test"
+"$PYTHON" -B -m v24.check_actions "$out/inputs" "$out/test"
