@@ -1,0 +1,34 @@
+"""Check the selected batched results against day-by-day scalar replay."""
+from pathlib import Path
+import json
+import sys
+import numpy as np
+from v19.model import policy,replay
+from v19.cache import CASES
+
+
+def verify(folder,out):
+    frozen = json.loads((out/'frozen.json').read_text())
+    stats = {k:np.zeros(2) for k,r in frozen['models'].items() if 'score' in r}
+    for j,c in enumerate(CASES):
+        with np.load(folder/f'{c}.npz') as f:
+            p,x,y = (f[k] for k in ('p','x','y'))
+        oracle = np.minimum.reduce([a+12*np.maximum(0,y-a) for a in range(66)])
+        for name in stats:
+            r = frozen['models'][name]
+            low,normal,late,_ = policy(p,x,r)
+            paths = [replay(*args) for args in zip(y,low.reshape(y.shape),normal.reshape(y.shape),
+                                                   late.reshape(y.shape),strict=True)]
+            q,state = (np.stack(z) for z in zip(*paths,strict=True))
+            cost = q+12*np.maximum(y-q,0)
+            for k,key,v in [('cost','dc',cost),('regret','dr',(cost-oracle)/np.maximum(1,oracle))]:
+                np.testing.assert_allclose(v.mean()-frozen['reference'][c][k],r[key][j],rtol=0,atol=1e-10)
+            stats[name] += [((y>q)&(state>0)).sum(),p[np.arange(len(p)),q.ravel()][state.ravel()>0].sum()]
+        print(c,'OK',flush=True)
+    for name,actual in stats.items():
+        r = frozen['models'][name]
+        np.testing.assert_allclose(actual,[r['repeats'],r['risk']],rtol=0,atol=1e-9)
+
+
+if __name__=='__main__':
+    verify(Path(sys.argv[1]),Path(sys.argv[2]))
