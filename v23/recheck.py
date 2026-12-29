@@ -19,6 +19,9 @@ def regenerate(seed):
     for case in CASES:
         d,y = scenario(data,seed,case)
         results[case] = (y[-240:],list(predict(d,y[-240:])))
+        if 232001 <= seed <= 232200:
+            from v23.direct import decision
+            results[case][1].append(decision(d,y[-240:]))
     return results
 
 

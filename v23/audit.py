@@ -16,6 +16,10 @@ METHODS = ('MSE','MSE_INFO','V21','V22','V22G','MIX','V23','SAFE','LEAN','OPEN')
 
 def cohort(out):
     meta = json.loads((out/'manifest.json').read_text())
+    if meta['primary']=='V23G':
+        from v23.confirmation_inputs import CONFIRM
+        assert meta['seeds']==list(CONFIRM)
+        return CONFIRM,(*METHODS,'V23G'),'V23G'
     assert meta['primary']=='V23' and meta['seeds']==list(TEST)
     return TEST,METHODS,'V23'
 

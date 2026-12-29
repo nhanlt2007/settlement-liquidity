@@ -6,7 +6,8 @@ import sys
 
 
 def build(out):
-    primary = json.loads((out/'manifest.json').read_text())['primary']
+    meta = json.loads((out/'manifest.json').read_text())
+    primary = meta['primary']
     with (out/'summary.csv').open() as f:
         rows = {r['case']:r for r in csv.DictReader(f) if r['method']==primary}
     names = dict(clean='Sạch',mild='Nhiễu nhẹ',standard='Chuẩn',severe='Nhiễu nặng',
@@ -20,7 +21,7 @@ def build(out):
         parts.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" font-weight="{weight}">{s}</text>')
 
     label(24,35,'V21 so với MSE gốc',size=22,weight=700)
-    label(24,61,'Thay đổi tương đối của trung bình trên 400 chuỗi. Thanh bên trái mốc 0 biểu thị mức giảm.')
+    label(24,61,f'Thay đổi tương đối của trung bình trên {len(meta["seeds"])} chuỗi. Thanh bên trái mốc 0 biểu thị mức giảm.')
     for origin,k,heading in [(425,'regret_change','Regret chuẩn hóa'),(810,'cost_change','Chi phí mỗi ngày')]:
         label(origin-50,96,heading,'middle',17,700)
         for x in (-8,-4,0,4):

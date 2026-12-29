@@ -39,3 +39,12 @@ PY
 "$PYTHON" -B -m v23.evidence "$out"
 "$PYTHON" -B -m v23.report "$out/test"
 "$PYTHON" -B -m v23.chart "$out/test"
+"$PYTHON" -B -m v23.tune_direct "$out/train" "$out"
+cmp "$out/direct.json" v23/results/direct.json
+"$PYTHON" -B -m v23.confirmation_inputs "$out/next_inputs"
+"$PYTHON" -B -m v23.confirm "$out/next_inputs" "$out/confirm"
+"$PYTHON" -B -m v23.audit "$out/confirm"
+"$PYTHON" -B -m v23.verify "$out/confirm"
+"$PYTHON" -B -m v23.recheck "$out/confirm"
+"$PYTHON" -B -m v23.control "$out/confirm"
+"$PYTHON" -B -m v23.chart "$out/confirm"
