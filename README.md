@@ -6,9 +6,9 @@ Trên 20 chuỗi mô phỏng, **33.760/33.760 cửa sổ** có dưới 5% ngày 
 
 [![Dashboard ngoại tuyến V13 ở mức nhiễu chuẩn. Cả 4.220 cửa sổ đạt ngưỡng, chi phí tăng 0,439 triệu đồng mỗi ngày.](assets/dashboard-v13.png)](v13/results/test/comparison.html)
 
-[Tải dashboard V13 để mở ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v13/results/test/comparison.html) · [Báo cáo V13](v13/README.md) · [V14 từ ECON](v14/README.md) · [V15 từ SAFE](v15/README.md) · [V16 và V16G](v16/README.md) · [V17](v17/README.md) · [V18](v18/README.md)
+[Tải dashboard V13 để mở ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v13/results/test/comparison.html) · [Báo cáo V13](v13/README.md) · [V14 từ ECON](v14/README.md) · [V15 từ SAFE](v15/README.md) · [V16 và V16G](v16/README.md) · [V17](v17/README.md) · [V18](v18/README.md) · [V19](v19/README.md)
 
-> **V18 · 180 chuỗi mô phỏng mới.** Cả 303.840 cửa sổ ở tám kịch bản đều dưới ngưỡng 5%, cao nhất 3,33%. So với MSE gốc, regret giảm 0,47%, chi phí tăng 1,12%. Hai kịch bản đạt cả ba mục tiêu theo trung bình mẫu. [Báo cáo V18](v18/README.md) · [Tải dashboard V18](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v18/v18/results/test/comparison.html)
+> **V19 · 200 chuỗi mô phỏng mới.** Cả 337.600 cửa sổ ở tám kịch bản đều dưới ngưỡng 5%, cao nhất 3,33%. So với MSE gốc, regret giảm 0,81% và chi phí tăng 1,24%. Hai kịch bản đạt cả ba tiêu chí. HYBRID ghép BEST với MOMENT có chi phí thấp nhất trong các phương án qua mọi cửa sổ, vẫn cao hơn MSE 0,84%. [Báo cáo V19](v19/README.md) · [Tải dashboard V19](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v19/v19/results/test/comparison.html)
 
 ## Luồng xử lý
 
