@@ -86,3 +86,18 @@ class TestProtection(unittest.TestCase):
         rows[60]['q13'] = 0
         with self.assertRaises(AssertionError):
             verify(rows,t,np.zeros(240),z)
+
+    def test_group_floor(self):
+        from v16.confirm import guarded
+        pars,ctx = forecast(self.d)
+        values = inputs(pars)
+        spec = self.spec['models']['V16']
+        old,_ = plan(values,ctx,spec)
+        group = np.resize([.49,.5,.99],240)
+        new,_ = guarded(values,ctx,group,spec)
+        np.testing.assert_array_equal(new[:,0],old[:,0])
+        np.testing.assert_array_equal(new[group<.5],old[group<.5])
+        self.assertTrue(np.all(new>=old))
+        lower = np.minimum(65,(values[1]>8e-5).sum(1))
+        np.testing.assert_array_equal(new[group>=.5,1:],
+            np.maximum(old[group>=.5,1:],lower[group>=.5,None]))
