@@ -1,14 +1,37 @@
 # Đối soát có bằng chứng và dự phòng thanh khoản
 
-Hệ thống đối chiếu giao dịch với điều khoản phí và chuyển chứng từ thiếu bằng chứng sang rà soát.<br>
-V24 so sánh 66 mức dự phòng mỗi ngày khi đơn hàng có thể bị hủy, khoản chi biến động và thông báo đến muộn.<br>
-Trên **400 chuỗi mô phỏng mới**, V24 giữ dưới 5% ngày thiếu vốn trong **675.200/675.200 cửa sổ**, giảm regret 1,07% và tăng chi phí 1,72% so với MSE gốc.
+**Kết thúc dự án tại V25.** Hệ thống kiểm tra chứng từ và chọn dự phòng từ tối đa 12 đơn và 3 khoản chi báo trước.<br>
+Trên 400 chuỗi mô phỏng mới, V25 đạt ngưỡng an toàn trong **675.200/675.200 cửa sổ**. So với MSE gốc, regret giảm 1,02% nhưng chi phí tăng 1,74%.<br>
+Chỉ kịch bản sạch đạt cả ba mục tiêu. Chi phí ở nhiễu nặng tăng 3,18%, kích hoạt điều kiện dừng.
+
+[**Báo cáo kết thúc V25**](v25/README.md) · [PDF 5 trang](v25/output/pdf/Bao-cao-V25.pdf) · [Dashboard ngoại tuyến](v25/results/test/comparison.html) · [Ablation](v25/results/test/ablation.csv) · [Biên Pareto](v25/results/test/pareto.csv)
+
+## Đối chứng trên cùng 400 chuỗi mới
+
+| Phương pháp | MAE | Regret | Δ regret | Δ chi phí | Chi phí/ngày | Cửa sổ vi phạm | Đạt cả ba |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MSE gốc | 5,288 | 1,2784 | 0,00% | 0,00% | 32,637 | 232.717 / 675.200 | 0/8 |
+| V23 | 4,103 | 1,2635 | −1,16% | +1,72% | 33,198 | 0 / 675.200 | 1/8 |
+| V24 LEAN | 4,103 | 1,2501 | −2,22% | +1,59% | 33,156 | 0 / 675.200 | 1/8 |
+| **V25** | **4,103** | **1,2654** | **−1,02%** | **+1,74%** | **33,205** | **0 / 675.200** | **1/8** |
+
+MAE và chi phí tính bằng triệu đồng. V24 LEAN có chi phí và regret thấp nhất trong nhóm không vi phạm cửa sổ. Giờ và trạng thái xác nhận là tín hiệu mô phỏng. Các kết quả chưa kiểm chứng trên dữ liệu vận hành.
+
+![Regret và chi phí V25 theo kịch bản](v25/results/test/changes.svg)
+
+Tái lập từ thư mục gốc với [môi trường dự án](requirements.txt) và thư mục đầu ra mới.
+
+```sh
+PYTHON="$PWD/.venv/bin/python" sh v25/run.sh reruns/v25
+```
+
+## Mốc V24 trên 400 chuỗi cũ
 
 [![Dashboard V24](assets/dashboard-v24.png)](v24/README.md)
 
 [**Báo cáo V24**](v24/README.md) · [PDF 5 trang](v24/output/pdf/Bao-cao-V24.pdf) · [Dashboard ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v24/v24/results/test/comparison.html) · [Kết quả 11 phương pháp](v24/results/test/summary.csv)
 
-## Kết quả V24 trên cùng 400 chuỗi mới
+### Kết quả kiểm định V24
 
 | Chính sách | MAE | Chi phí/ngày | Δ regret | Δ chi phí | Cửa sổ lỗi | Đạt cả ba |
 |---|---:|---:|---:|---:|---:|---:|

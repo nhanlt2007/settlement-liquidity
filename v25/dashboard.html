@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__MAIN__ · Dự phòng thanh khoản</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#153441;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1140px;margin:auto;padding:22px}
+header{background:#103344;color:white}header>div{padding-block:30px}
+h1{font-size:clamp(25px,4vw,36px);margin:8px 0 10px;line-height:1.25;letter-spacing:-.035em}
+h2{font-size:18px;margin:0}p{margin:6px 0;color:#45616a}header p{color:#e1f6f5}
+small{display:block;font-size:12px;letter-spacing:.08em;font-weight:700;color:#a0e3d2}
+section,.cards>div{background:white;border:1px solid #d9e3e5;padding:18px;border-radius:14px}
+section{margin-top:16px}.flex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+strong{display:block;font-size:clamp(20px,2.3vw,28px);letter-spacing:-.04em;margin-top:3px}
+span,label{color:#47636c;font-size:14px}select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #c3d4d8;border-radius:7px;background:#fff;padding:6px 9px;max-width:100%}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scroll{overflow:auto}table{border-collapse:separate;border-spacing:3px;font-size:13px;width:100%;white-space:nowrap;text-align:right}
+th:first-child{text-align:left;position:sticky;left:0;background:white;padding-right:12px}
+td button{width:100%;border:1px solid transparent;min-width:76px;text-align:center}
+.ok{color:#006759}.bad{color:#a33417}button.ok{background:#def4eb}button.bad{background:#ffebe2}button.neutral{background:#f1f5f6}
+button[aria-pressed=true]{border-color:#153441;box-shadow:inset 0 0 0 1px #153441}
+canvas{display:block;width:100%;height:300px;cursor:crosshair;image-rendering:pixelated;margin:12px 0}
+i{display:inline-block;width:11px;height:11px;margin:0 5px 0 12px;border-radius:2px}
+#detail{background:#f1f6f7;padding:10px;border-radius:7px;font-weight:600}
+@media(max-width:720px){main,header>div{padding:14px}.cards{grid-template-columns:1fr 1fr}section,.cards>div{padding:12px}span,label,p{font-size:13px}}
+svg{display:block;width:100%;min-width:650px} .tip{color:#526777;font-size:13px}#period{max-width:140px}
+#stress{margin:10px 0;background:#edf8f5;border-left:4px solid #329589;padding:8px 12px}
+@media print{section{break-inside:avoid}main{padding:0}header{print-color-adjust:exact}}
+#headline td,#headline th,#budget td,#budget th{padding:6px 7px}
+#headline tr:last-child,#headline tr:last-child th{background:#def4eb;font-weight:700}
+#headline tr:first-child,#budget tr:first-child{color:#486571}
+#front svg{min-width:850px}#front text{font:13px system-ui;fill:#214452}
+#front g[data-m]{cursor:pointer}#front g[data-m]:hover text{font-weight:800}
+#stop{border-left:4px solid #cb6619;padding:9px 13px;background:#fff4e9;color:#72390d}
+#panel{margin-top:0;margin-bottom:19px} #panel h2{margin-bottom:7px}
+</style>
+<header><div><small>__MAIN__ &nbsp; / &nbsp; BÁO CÁO KẾT THÚC</small><h1>Xác nhận sớm và chi phí dự phòng</h1>
+<p id="overview"></p><p>__COUNT__ chuỗi mô phỏng · 240 ngày mỗi chuỗi · 8 kịch bản · 12 đơn và 3 khoản chi báo trước</p></div></header>
+<main>
+<section id="panel"><h2>Đối chứng trên cùng 400 chuỗi</h2>
+<div class="scroll"><table id="headline"></table></div>
+<p class="tip">MAE và chi phí tính bằng triệu đồng. Các cột Δ so với MSE gốc. Mỗi kịch bản phải giảm cả hai chỉ số và có tối đa một ngày thiếu trong từng cửa sổ 30 ngày.</p>
+<p id="stop"></p></section>
+<div class="flex"><h2 id="caption"></h2><label>Kịch bản <select id="scenario"></select></label><label>Phương pháp <select id="method"></select></label></div>
+<div class="cards" id="cards"></div>
+<section><div class="flex"><h2 id="forecast"></h2><label>Seed __FIRST__ <select id="period"></select></label></div>
+<div id="metrics"></div><div class="scroll" id="plot"></div>
+<div class="flex"><div><i style="background:#163849"></i>Nhu cầu thực<i style="background:#008478"></i>Dự báo điểm<i style="background:#ce590d"></i>Dự phòng</div><span>Triệu đồng · ngày trong kỳ kiểm định</span></div>
+</section>
+<section><div class="flex"><h2>So sánh với MSE gốc</h2><select id="measure" aria-label="Chỉ số">
+<option value="pass_all">Cả ba mục tiêu</option><option value="failed">Số cửa sổ lỗi</option>
+<option value="mae_change">Thay đổi MAE</option><option value="cost_change">Thay đổi chi phí</option><option value="regret_change">Thay đổi regret</option></select></div>
+<p>Chọn một ô để xem chi tiết. Đạt khi cả hai chỉ số giảm và mỗi cửa sổ có tối đa một ngày thiếu vốn.</p>
+<div class="scroll"><table id="matrix"></table></div>
+<p id="costs"></p></section>
+<section><h2>Tắt riêng từng tín hiệu · V25</h2>
+<p id="ablation"></p><div class="scroll"><table id="budget"></table></div>
+<p class="tip">Thay một nhóm bằng trung bình tập khớp trong hồi quy và cổng giảm vốn. Δ là chi phí khi bật trừ khi tắt, tính bằng đồng/ngày. Giá trị âm biểu thị tiết kiệm. Giữ nguyên số tiền gốc.</p></section>
+<section><div class="flex"><h2>Biên Pareto thực nghiệm</h2>
+<label>Phạm vi <select id="scope"><option value="pooled">Gộp tám kịch bản</option><option value="local">Kịch bản đang xem</option></select></label></div>
+<p>Ưu tiên góc dưới bên trái. Điểm viền đậm thuộc biên ba chiều. Màu cam cho biết có cửa sổ lỗi, màu xanh cho biết không có lỗi. Chọn tên trong bảng để xem phương pháp.</p>
+<div class="scroll" id="front"></div><p id="frontnote" class="tip"></p></section>
+<section id="tailSection"><h2>Kiểm định xác suất đuôi · __MAIN__ và V24_LEAN</h2>
+<p id="tails"></p><div class="scroll"><table id="levels"></table></div>
+<p class="tip">Cùng mức vốn nguyên từ dự báo gốc ở mỗi ngưỡng. Số dự báo là tổng xác suất vượt vốn. Sai số tuyệt đối nhỏ hơn ở từng hàng được tô xanh. Các ngưỡng có thể cho cùng mức vốn nên không cộng số lần giữa các hàng.</p></section>
+<section><h2 id="why"></h2><p id="interval"></p>
+<div id="stress"></div><div class="scroll"><table id="regime"></table></div>
+<p class="tip">MAE, RMSE và độ lệch dùng dự báo điểm. ACI đo độ bao phủ của cận trên hiệu chuẩn. V24_LEAN và mô hình hỗn hợp không tạo cận ACI. Đuôi 5% là trung bình của 5% regret lớn nhất.</p></section>
+<section><div class="flex"><h2 id="maptitle"></h2><button id="first">Tìm cửa sổ lỗi đầu tiên</button></div>
+<p>Mỗi dòng là một chuỗi, từ seed __FIRST__ đến __LAST__. Mỗi cột là một ngày bắt đầu, từ 0 đến 210.</p>
+<div><span id="legend"></span></div><canvas id="heat" width="211" height="__COUNT__" aria-label="Số ngày thiếu trong từng cửa sổ 30 ngày" tabindex="0"></canvas>
+<div id="detail" aria-live="polite"></div><p>Di chuột, chạm hoặc dùng phím mũi tên trên bản đồ để xem từng cửa sổ. Các cửa sổ liền kề chồng lấn 29 ngày.</p></section>
+<p>Đơn vị chi phí là triệu đồng/ngày. Regret là phần chi phí vượt mức tối ưu khi biết trước nhu cầu, chia cho chi phí tối ưu với mẫu số tối thiểu 1. Dữ liệu mô phỏng, chưa kiểm chứng trong vận hành thực.</p>
+<section><div class="flex"><h2>Đối soát · 5 seed đầu (251001–251005)</h2><label>Chứng từ <select id="noise"></select></label></div>
+<p id="recon"></p><div class="scroll" id="risk"></div>
+<div><i style="background:#008478"></i>Có cổng kiểm chứng<i style="background:#ce590d"></i>Bỏ cổng</div>
+<p class="tip">Trục ngang biểu diễn tỷ lệ nhận tự động theo điểm tin cậy. Trục dọc là tỷ lệ giao dịch lệch hoặc thiếu bằng chứng hợp lệ trong phần nhận. Biểu đồ lấy mẫu, AURC tính trên toàn bộ nhóm đồng điểm.</p></section>
+<section><h2>Limitations &amp; Audit Notes</h2>
+<p>Thời gian và trạng thái xác nhận được mô phỏng riêng. Chúng chưa xác nhận hiệu quả trên giao dịch thực. Mặt nạ số tiền và dòng tiền giữ nguyên từ V13. Chọn trong 216 cấu hình trên dữ liệu cũ có thể làm khớp quá mức. Các cửa sổ liền nhau trùng 29 ngày.</p>
+<p>Seed 251001–251400 · khóa ca47fc7 · 10.000 lượt bootstrap ghép cặp theo chuỗi. Dự án dừng tại V25.</p></section></main>
+<script>
+const {rows,windows:grids,paired,sample,curves,evidence,tails,scores,comparison,pareto,ablation,signals,gates}=__DATA__;
+const $=id=>document.getElementById(id), fmt=(v,n=0)=>Number(v).toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=v=>(v>0?'+':'')+fmt(v*100,2)+'%', names={clean:'Sạch',mild:'Nhẹ',standard:'Chuẩn',severe:'Nặng',shift:'Sốc',merchant:'Hủy cụm',outage:'Mất tin',joint:'Kết hợp'};
+const methods=rows.filter(r=>r.case==='pooled').map(r=>r.method), get=(m,c)=>rows.find(r=>r.case===c&&r.method===m);
+const total=get('__MAIN__','pooled'), passed=rows.filter(r=>r.method==='__MAIN__'&&+r.pass_all).length;
+$('overview').textContent='__MAIN__ đạt cả ba mục tiêu ở '+passed+'/8 kịch bản. Có '+fmt(total.failed)+' cửa sổ lỗi trên '+fmt(total.windows)+'. Regret '+pct(total.regret_change)+', chi phí '+pct(total.cost_change)+' so với MSE.';
+for(const [k,v] of Object.entries(names))$('scenario').add(new Option(v,k));
+for(const m of methods)$('method').add(new Option(m,m));
+let grid,x,y;
+function show(a,b){
+ x=Math.max(0,Math.min(210,a));y=Math.max(0,Math.min(__COUNT__-1,b));
+ const v=parseInt(grid[y][x],36);
+ $('detail').textContent='Seed '+(__FIRST__+y)+' · Ngày '+x+'–'+(x+29)+' · '+v+'/30 ngày thiếu ('+fmt(v/30*100,2)+'%) · '+(v>1?'Vượt ngưỡng':'Đạt ngưỡng');
+}
+function first(){let i=grid.findIndex(s=>/[2-9A-U]/.test(s));$('first').disabled=i<0;show(i<0?0:grid[i].search(/[2-9A-U]/),Math.max(0,i))}
+function chart(series,labels,maxY,step,unit){
+ let svg='<svg viewBox="0 0 1020 190" role="img" aria-label="'+labels+'">';
+ const X=x=>50+945*x, Y=y=>160-140*y/maxY;
+ for(let y=0;y<=maxY;y+=step)svg+='<path stroke="#e1eaed" d="M50 '+Y(y)+'H995"/><text text-anchor="end" fill="#45616a" x="41" y="'+(Y(y)+4)+'" font-size="12">'+y+unit+'</text>';
+ for(const [x,label] of labels)svg+='<text x="'+X(x)+'" y="181" text-anchor="middle" font-size="12" fill="#45616a">'+label+'</text>';
+ for(const [color,points] of series)svg+='<polyline stroke-linejoin="round" fill="none" stroke="'+color+'" stroke-width="2.6" points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ return svg+'</svg>';
+}
+for(let t=0;t<240;t+=30)$('period').add(new Option('Ngày '+t+'–'+(t+29),t));
+function forecast(){
+ const m=$('method').value,c=$('scenario').value,r=get(m,c),t=+$('period').value;
+ $('forecast').textContent='Dự báo và quyết định · '+m+' / '+names[c];
+ $('metrics').textContent='Toàn kịch bản · MAE '+fmt(r.mae,3)+' · RMSE '+fmt(r.rmse,3)+' · Độ lệch '+fmt(r.bias,3)+' triệu đồng · Thiếu vốn '+fmt(100*r.daily_violation,2)+'% số ngày';
+ const a=sample[m+'_'+c].slice(t,t+30);
+ const series=['#163849','#008478','#ce590d'].map((color,i)=>[color,a.map((v,j)=>[j/29,v[i]])]);
+ $('plot').innerHTML=chart(series,[0,5,10,15,20,25,29].map(x=>[x/29,x+t]),Math.max(10,Math.ceil(Math.max(...a.flat())/10)*10),10,'');
+}
+$('period').onchange=forecast;
+for(const a of evidence.filter(a=>+a.gated))$('noise').add(new Option(a.case==='base'?'Gốc':a.case.replace('number','Sai số ').replace('ocr','OCR ')+'%',a.case));
+function noise(){
+ const c=$('noise').value,a=evidence.find(r=>r.case===c&&+r.gated);
+ $('recon').textContent=fmt(a.n)+' giao dịch · F1 REVIEW '+fmt(a.review_f1,4)+' · ABSTAIN '+fmt(100*a.abstain,2)+'% · AURC '+fmt(a.aurc,5)+' · p95 '+fmt(a.p95,6)+' ms';
+ const series=[1,0].map(g=>[g?'#008478':'#ce590d',curves.filter(a=>a.case===c&&+a.gated===g).map(a=>[+a.coverage,100*a.risk])]);
+ $('risk').innerHTML=chart(series,[0,20,40,60,80,100].map(x=>[x/100,x+'%']),12,2,'%');
+}
+$('noise').onchange=noise;noise();
+function render(m,c){
+ $('scenario').value=c;$('method').value=m;
+ const r=get(m,c),k=$('measure').value;
+ forecast();
+ $('caption').textContent=m+' · '+names[c];
+ $('cards').innerHTML=[['Regret',fmt(r.regret,4),pct(r.regret_change),r.regret_change],['Chi phí mỗi ngày',fmt(r.cost,3),pct(r.cost_change),r.cost_change],['Cửa sổ lỗi',fmt(r.failed),'trên '+fmt(r.windows),r.failed],['Tỷ lệ thiếu cao nhất',fmt(100*r.worst_rate,2)+'%','Ngưỡng < 5%',r.failed]].map(([label,v,sub,a])=>'<div><span>'+label+'</span><strong class="'+(a>0?'bad':'ok')+'">'+v+'</strong><span>'+sub+'</span></div>').join('');
+ $('costs').textContent=m+' · Dự phòng cơ sở '+fmt(r.base,3)+' + bảo vệ bổ sung '+fmt(r.extra,3)+' + phạt thiếu '+fmt(r.penalty,3)+' = '+fmt(r.cost,3)+' triệu đồng/ngày (làm tròn).';
+ $('tailSection').hidden=!tails.length;
+ const sig=signals.find(a=>a.case===c);
+ $('ablation').textContent=names[c]+' · '+fmt(sig.qualified)+' ngày đủ điểm, '+fmt(sig.reduced_free)+' ngày giảm vốn cơ sở ngoài thời gian bảo vệ. Có '+fmt(sig.cap_unmet)+' ngày bảo vệ không đạt ngưỡng dự báo.';
+ const budget=$('budget');budget.replaceChildren();
+ budget.insertRow().innerHTML='<th>Nhóm bị tắt</th><th>Chi phí khi tắt</th><th>Δ khi bật</th><th>Khoảng 95% của Δ</th><th>Lỗi khi tắt</th><th>Lỗi khi bật</th>';
+ for(const rec of ablation.filter(a=>a.case===c)){
+   const tr=budget.insertRow();tr.innerHTML='<th>'+({reliability:'Độ tin cậy',order:'Giờ xác nhận đơn',outlay:'Xác nhận khoản chi'})[rec.disabled]+'</th>';
+   for(const z of [fmt(rec.cost_off,4),fmt(rec.on_minus_off*1e6),fmt(rec.low*1e6)+' đến '+fmt(rec.high*1e6),fmt(rec.failed_off),fmt(rec.failed_on)])tr.insertCell().textContent=z;
+ }
+ drawFront();
+ const level=$('levels');level.replaceChildren();
+ level.insertRow().innerHTML='<th>Ngưỡng</th><th>Vượt thực tế</th><th>Dự báo gốc</th><th>Dự báo __MAIN__</th><th>Brier gốc</th><th>Brier __MAIN__</th>';
+ const forecasts=tails.filter(a=>a.case===c);
+ for(const a of forecasts.filter(a=>a.forecast==='V24_LEAN')){
+   const b=forecasts.find(z=>z.forecast==='__MAIN__'&&z.tau===a.tau), line=level.insertRow();
+   line.innerHTML='<th>'+fmt(100*a.tau,3)+'%</th>';
+   for(const z of [fmt(a.observed),fmt(a.expected,2),fmt(b.expected,2),fmt(a.brier,8),fmt(b.brier,8)])line.insertCell().textContent=z;
+   if(Math.abs(a.gap)!==Math.abs(b.gap))line.cells[Math.abs(a.gap)<Math.abs(b.gap)?2:3].style.background='#def4eb';
+ }
+ $('tails').textContent=names[c]+' · Thay đổi trung bình trên 9 ngưỡng so với V24_LEAN · '+scores.filter(a=>a.case===c).map(a=>a.metric+' '+fmt(100*a.change,5)+'%').join(' · ')+'. Giá trị âm cho thấy sai số giảm.';
+ $('why').textContent='__MAIN__ so với MSE · '+names[c];
+ const bounds=paired.filter(v=>v.case===c&&['regret','cost'].includes(v.metric)).map(v=>(v.metric==='cost'?'Chi phí (triệu/ngày)':'Regret')+' từ '+fmt(v.low,4)+' đến '+fmt(v.high,4));
+ $('interval').textContent='Khoảng 95% của chênh lệch trung bình theo __COUNT__ chuỗi. '+bounds.join(' · ')+'.';
+ const v=get('__MAIN__',c),h=get('__REF__',c);
+ $('stress').textContent='__MAIN__ so với __REF__ · Chênh lệch chi phí '+fmt(v.cost-h.cost,3)+' triệu/ngày · '+fmt(v.repeats)+' lần thiếu lặp.';
+ const reg=$('regime');reg.replaceChildren();
+ reg.insertRow().innerHTML='<th>Phương pháp</th><th>MAE</th><th>RMSE</th><th>Độ lệch</th><th>p95 regret</th><th>Đuôi 5%</th><th>Đủ vốn</th><th>ACI</th>';
+ for(const a of rows.filter(z=>z.case===c)){
+   const line=reg.insertRow();line.innerHTML='<th>'+a.method+'</th>';
+   if(a.method===m)line.style.background='#edf8f5';
+   for(const z of [fmt(a.mae,3),fmt(a.rmse,3),fmt(a.bias,3),fmt(a.p95_regret,3),fmt(a.tail5_regret,3),fmt(100*a.reserve_coverage,2)+'%',a.aci_coverage?fmt(100*a.aci_coverage,2)+'%':'—'])
+     line.insertCell().textContent=z;
+ }
+ const table=$('matrix');table.replaceChildren();
+ table.insertRow().innerHTML='<th>Phương pháp</th>'+Object.values(names).map(s=>'<th>'+s+'</th>').join('');
+ for(const model of methods){
+   const tr=table.insertRow();tr.innerHTML='<th>'+model+'</th>';
+   for(const key of Object.keys(names)){
+     const d=get(model,key), b=document.createElement('button'), ref=model==='MSE'&&k!=='failed', good=k==='pass_all'?+d[k]:k==='failed'?!+d[k]:+d[k]<0;
+     b.textContent=ref?'Mốc':k==='pass_all'?(good?'Đạt':+d.failed?'Lỗi cửa sổ':(+d.cost_change>=0&&+d.regret_change>=0)?'Cả hai ↑':+d.cost_change>=0?'Chi phí ↑':'Regret ↑'):k==='failed'?fmt(d[k]):pct(d[k]);
+     b.className=ref?'neutral':good?'ok':'bad'; b.setAttribute('aria-pressed',String(model===m&&key===c));
+     b.setAttribute('aria-label',model+' '+names[key]+' '+b.textContent);
+     b.onclick=()=>render(model,key);tr.insertCell().append(b);
+   }
+ }
+ $('maptitle').textContent='Cửa sổ 30 ngày · '+m+' / '+names[c];
+ grid=grids[m+'_'+c];const ctx=$('heat').getContext('2d'),colors=['#e8eff1','#329589','#db4d22'];
+ grid.forEach((s,i)=>[...s].forEach((v,j)=>{ctx.fillStyle=colors[Math.min(2,parseInt(v,36))];ctx.fillRect(j,i,1,1)}));
+ $('legend').innerHTML=['0 ngày','1 ngày','Từ 2 ngày'].map((s,i)=>'<i style="background:'+colors[i]+'"></i>'+s).join('');
+ first();
+}
+$('heat').onpointermove=$('heat').onpointerdown=e=>show(Math.floor(e.offsetX*211/e.target.clientWidth),Math.floor(e.offsetY*__COUNT__/e.target.clientHeight));
+$('heat').onkeydown=e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();show(x+a[0],y+a[1])}};
+$('first').onclick=first;
+for(const k of ['scenario','method','measure'])$(k).onchange=()=>render($('method').value,$('scenario').value);
+const headline=$('headline');
+headline.insertRow().innerHTML='<th>Phương pháp</th><th>MAE</th><th>Regret</th><th>Δ regret</th><th>Δ chi phí</th><th>Chi phí/ngày</th><th>Cửa sổ lỗi</th><th>Đạt cả ba</th>';
+for(const a of comparison){
+ const tr=headline.insertRow();tr.innerHTML='<th>'+({MSE:'MSE gốc',V24_LEAN:'V24 LEAN'}[a.method]||a.method)+'</th>';
+ for(const z of [fmt(a.mae,3),fmt(a.regret,4),a.method==='MSE'?'—':pct(a.regret_change),a.method==='MSE'?'—':pct(a.cost_change),fmt(a.cost,3),fmt(a.failed)+' / '+fmt(a.windows),a.passed+'/8'])tr.insertCell().textContent=z;
+}
+$('stop').textContent='Dừng tại V25 · '+gates.safety_passed+'/8 kịch bản đạt an toàn. Chi phí khi nhiễu nặng '+pct(gates.severe_cost_change)+'. Giữ nguyên cấu hình đã khóa.';
+function drawFront(){
+ const c=$('scope').value==='pooled'?'pooled':$('scenario').value;
+ const data=pareto.filter(a=>a.case===c).sort((a,b)=>a.cost-b.cost);
+ const scale=(k,u,v)=>{const vals=data.map(a=>+a[k]),lo=Math.min(...vals),hi=Math.max(...vals);return t=>u+(v-u)*(t-lo)/(hi-lo||1)};
+ const X=scale('cost',84,507),Y=scale('regret',317,52);
+ let s='<svg viewBox="0 0 1040 397" role="img" aria-label="Chi phí, regret và tỷ lệ cửa sổ vi phạm"><text x="14" y="22">Regret</text><text x="218" y="381">Chi phí (triệu đồng/ngày)</text>';
+ for(let i=0;i<=4;i++){
+  const interp=k=>Math.min(...data.map(a=>+a[k]))*(1-i/4)+Math.max(...data.map(a=>+a[k]))*i/4;
+  let xx=X(interp('cost')),yy=Y(interp('regret'));
+  s+='<path d="M'+xx+' 38V335 M70 '+yy+'H530" stroke="#d9e6e8"/><text x="'+xx+'" y="355" text-anchor="middle">'+fmt(interp('cost'),2)+'</text><text x="61" y="'+(yy+4)+'" text-anchor="end">'+fmt(interp('regret'),3)+'</text>';
+ }
+ const cols=[570,743,831,931,1025],line=(v,i)=>v.map((a,j)=>'<text x="'+cols[j]+'" y="'+(24+27*i)+'" text-anchor="'+(j?'end':'start')+'">'+a+'</text>').join('');
+ s+=line(['Mô hình','Chi phí','Regret','Lỗi / tổng','Biên'],0);
+ data.forEach((a,i)=>{
+  const col=+a.failed?'#c46120':'#007d71',sel=$('method').value===a.method;
+  s+='<g data-m="'+a.method+'"><title>'+a.method+' · '+fmt(+a.tail_violation*100,5)+'%</title><rect x="548" y="'+(33+i*27)+'" width="485" height="25" fill="'+(sel?'#def4eb':'#f5f9fa')+'"/><circle cx="558" cy="'+(46+i*27)+'" r="4" fill="'+col+'"/>'+line([a.method,fmt(a.cost,4),fmt(a.regret,4),fmt(+a.tail_violation*100,5)+'%',+a.frontier?'Có':'—'],i+1)+'<circle cx="'+X(+a.cost)+'" cy="'+Y(+a.regret)+'" r="'+(sel?9:6)+'" fill="'+col+'" fill-opacity=".72" stroke="'+(+a.frontier?'#123448':'#fff')+'" stroke-width="'+(+a.frontier?3:1)+'"/></g>';
+ });
+ $('front').innerHTML=s+'</svg>';
+ $('front').querySelectorAll('g[data-m]').forEach(g=>g.onclick=()=>render(g.dataset.m,$('scenario').value));
+ $('frontnote').textContent=(names[c]||'Gộp tám kịch bản')+' · Tỷ lệ lỗi là số cửa sổ có ít nhất hai ngày thiếu chia cho '+fmt(data[0].windows)+'. Trên biên có '+data.filter(a=>+a.frontier).map(a=>a.method).join(', ')+'.';
+}
+$('scope').onchange=drawFront;
+render('__MAIN__','severe');
+</script></html>
