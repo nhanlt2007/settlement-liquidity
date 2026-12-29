@@ -1,14 +1,31 @@
 # Đối soát có bằng chứng và dự phòng thanh khoản
 
-Hệ thống đối chiếu giao dịch với điều khoản phí, chuyển chứng từ thiếu hoặc đến trễ sang kiểm tra thủ công.<br>
-V13 dùng tối đa **12 đơn báo trước** và 3 khoản chi để chọn mức dự phòng cho ngày kế tiếp.<br>
-Trên 20 chuỗi mô phỏng, **33.760/33.760 cửa sổ** có dưới 5% ngày thiếu vốn. Ở kịch bản chuẩn, regret giảm **4,66%** so với MSE gốc.
+Hệ thống kiểm chứng điều khoản phí và đưa giao dịch thiếu chứng từ vào hàng chờ rà soát.<br>
+V21 dùng tối đa **12 đơn và 3 khoản chi báo trước** để chọn mức dự phòng bằng quy hoạch động.<br>
+Trên 300 chuỗi mô phỏng mới, **506.400/506.400 cửa sổ** có dưới 5% ngày thiếu vốn. MAE giảm 22,58%, regret giảm 2,01% và chi phí tăng 1,43% so với MSE gốc.
 
-[![Dashboard ngoại tuyến V13 ở mức nhiễu chuẩn. Cả 4.220 cửa sổ đạt ngưỡng, chi phí tăng 0,439 triệu đồng mỗi ngày.](assets/dashboard-v13.png)](v13/results/test/comparison.html)
+[![Dashboard V21 ngoại tuyến với dự báo, quyết định và kết quả tám kịch bản](assets/dashboard-v21.png)](v21/README.md)
 
-[Tải dashboard V13 để mở ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v13/results/test/comparison.html) · [Báo cáo V13](v13/README.md) · [V14 từ ECON](v14/README.md) · [V15 từ SAFE](v15/README.md) · [V16 và V16G](v16/README.md) · [V17](v17/README.md) · [V18](v18/README.md) · [V19](v19/README.md) · [V20 và V20G](v20/README.md)
+[**Báo cáo đồ án V21**](v21/README.md) · [Bản PDF](v21/output/pdf/Bao-cao-V21.pdf) · [Dashboard ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v21/v21/results/test/comparison.html) · [Công thức và chỉ số](v21/METRICS.md) · [Dữ liệu kiểm định](v21/results/test/summary.csv)
 
-> **V20 · Hai đợt mô phỏng, mỗi đợt 240 chuỗi mới.** V20 giảm regret lần lượt 1,33% và 1,98% so với MSE, chi phí tăng 0,88% và 0,41%. Đợt đầu có 2 cửa sổ lỗi ở kịch bản nhiễu nặng. Đợt hai, V20 và V20G đều qua 405.120 cửa sổ, đạt đồng thời ba mục tiêu ở 2/8 kịch bản. [Báo cáo V20](v20/README.md) · [Dashboard đợt 1](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v20/v20/results/test/comparison.html) · [Dashboard đợt 2](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v20/v20/results/confirm/comparison.html)
+## Kết quả V21
+
+| Phương pháp | MAE | RMSE | Regret | Chi phí mỗi ngày | Cửa sổ lỗi |
+|---|---:|---:|---:|---:|---:|
+| MSE gốc | 5,291 | 6,621 | 1,284 | 32,606 | 169.100 |
+| MSE_INFO | 5,174 | 6,587 | 1,191 | 32,254 | 174.297 |
+| V20 | 4,096 | 5,155 | 1,262 | 32,846 | 30 |
+| **V21** | **4,096** | **5,155** | **1,258** | **33,071** | **0** |
+
+MAE, RMSE và chi phí tính bằng triệu đồng. Hai kịch bản **sạch và nhiễu nhẹ** đạt đủ ba mục tiêu trên mẫu kiểm định. Trong sáu kịch bản còn lại, chi phí vẫn cao hơn MSE. Mức thiếu cao nhất của V21 là 1/30 ngày (3,33%). Dữ liệu mô phỏng chưa đủ để kết luận về vận hành thực tế.
+
+![Thay đổi regret và chi phí V21 so với MSE theo kịch bản](v21/results/test/changes.svg)
+
+Để chạy lại với [môi trường dự án](requirements.txt), dùng thư mục đầu ra mới.
+
+```sh
+PYTHON="$PWD/.venv/bin/python" sh v21/run.sh reruns/v21
+```
 
 ## Luồng xử lý
 
@@ -33,6 +50,8 @@ KHI CHỐT SỔ                                                      v
 Khoản chi thứ tư chỉ xuất hiện khi chốt sổ. Tin báo trước đến trễ làm giảm số đầu vào dự báo. Cờ `REVIEW` thuộc bước kiểm chứng chứng từ. Các giao dịch bị gắn cờ vẫn được tính vào dòng tiền thực tế khi chấm kết quả.
 
 ## Kết quả trọng tâm của V13
+
+[Tải dashboard V13 để mở ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v13/results/test/comparison.html) · [Báo cáo V13](v13/README.md) · [V14 từ ECON](v14/README.md) · [V15 từ SAFE](v15/README.md) · [V16 và V16G](v16/README.md) · [V17](v17/README.md) · [V18](v18/README.md) · [V19](v19/README.md) · [V20 và V20G](v20/README.md)
 
 Mỗi ô ghi **kịch bản chuẩn** ở dòng đầu và **tổng hợp 8 kịch bản** ở dòng sau. Mỗi kịch bản có 4.800 ngày kiểm định. Chi phí tính bằng triệu đồng quy đổi mỗi ngày. Mức giảm regret và chênh lệch chi phí đều so với MSE gốc trên cùng dòng tiền.
 

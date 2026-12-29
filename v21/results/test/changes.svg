@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456">
+<title>Thay đổi regret và chi phí của V21 so với MSE gốc</title>
+<rect width="1000" height="456" rx="16" fill="#f5f8f9"/>
+<g font-family="Arial, sans-serif" fill="#153441">
+<text x="24" y="35" text-anchor="start" font-size="22" font-weight="700">V21 so với MSE gốc</text>
+<text x="24" y="61" text-anchor="start" font-size="15" font-weight="400">Thay đổi tương đối của trung bình trên 300 chuỗi. Thanh bên trái mốc 0 biểu thị mức giảm.</text>
+<text x="375" y="96" text-anchor="middle" font-size="17" font-weight="700">Regret chuẩn hóa</text>
+<path d="M249 125 V440" stroke="#d6e3e7"/>
+<text x="249" y="117" text-anchor="middle" font-size="13" font-weight="400">-8%</text>
+<path d="M337 125 V440" stroke="#d6e3e7"/>
+<text x="337" y="117" text-anchor="middle" font-size="13" font-weight="400">-4%</text>
+<path d="M425 125 V440" stroke="#6d8791"/>
+<text x="425" y="117" text-anchor="middle" font-size="13" font-weight="400">0%</text>
+<path d="M513 125 V440" stroke="#d6e3e7"/>
+<text x="513" y="117" text-anchor="middle" font-size="13" font-weight="400">4%</text>
+<text x="24" y="151" text-anchor="start" font-size="15" font-weight="400">Sạch</text>
+<rect x="251.626" y="137" width="173.374" height="18" fill="#00786b"/>
+<text x="245.62626406112616" y="151" text-anchor="end" font-size="14" font-weight="700">-7,88%</text>
+<text x="24" y="190" text-anchor="start" font-size="15" font-weight="400">Nhiễu nhẹ</text>
+<rect x="289.503" y="176" width="135.497" height="18" fill="#00786b"/>
+<text x="283.50321020372803" y="190" text-anchor="end" font-size="14" font-weight="700">-6,16%</text>
+<text x="24" y="229" text-anchor="start" font-size="15" font-weight="400">Chuẩn</text>
+<rect x="369.234" y="215" width="55.766" height="18" fill="#00786b"/>
+<text x="363.23441772595595" y="229" text-anchor="end" font-size="14" font-weight="700">-2,53%</text>
+<text x="24" y="268" text-anchor="start" font-size="15" font-weight="400">Nhiễu nặng</text>
+<rect x="425.000" y="254" width="72.430" height="18" fill="#bd4d24"/>
+<text x="503.42953889747645" y="268" text-anchor="start" font-size="14" font-weight="700">+3,29%</text>
+<text x="24" y="307" text-anchor="start" font-size="15" font-weight="400">Sốc tạm thời</text>
+<rect x="425.000" y="293" width="10.678" height="18" fill="#bd4d24"/>
+<text x="441.6776468191314" y="307" text-anchor="start" font-size="14" font-weight="700">+0,49%</text>
+<text x="24" y="346" text-anchor="start" font-size="15" font-weight="400">Hủy theo nhà bán</text>
+<rect x="395.017" y="332" width="29.983" height="18" fill="#00786b"/>
+<text x="389.01726691921084" y="346" text-anchor="end" font-size="14" font-weight="700">-1,36%</text>
+<text x="24" y="385" text-anchor="start" font-size="15" font-weight="400">Mất tín hiệu</text>
+<rect x="401.923" y="371" width="23.077" height="18" fill="#00786b"/>
+<text x="395.92286402662137" y="385" text-anchor="end" font-size="14" font-weight="700">-1,05%</text>
+<text x="24" y="424" text-anchor="start" font-size="15" font-weight="400">Hủy cụm và mất tin</text>
+<rect x="425.000" y="410" width="0.331" height="18" fill="#bd4d24"/>
+<text x="431.3307710839582" y="424" text-anchor="start" font-size="14" font-weight="700">+0,02%</text>
+<text x="760" y="96" text-anchor="middle" font-size="17" font-weight="700">Chi phí mỗi ngày</text>
+<path d="M634 125 V440" stroke="#d6e3e7"/>
+<text x="634" y="117" text-anchor="middle" font-size="13" font-weight="400">-8%</text>
+<path d="M722 125 V440" stroke="#d6e3e7"/>
+<text x="722" y="117" text-anchor="middle" font-size="13" font-weight="400">-4%</text>
+<path d="M810 125 V440" stroke="#6d8791"/>
+<text x="810" y="117" text-anchor="middle" font-size="13" font-weight="400">0%</text>
+<path d="M898 125 V440" stroke="#d6e3e7"/>
+<text x="898" y="117" text-anchor="middle" font-size="13" font-weight="400">4%</text>
+<rect x="797.715" y="137" width="12.285" height="18" fill="#00786b"/>
+<text x="791.7149737083637" y="151" text-anchor="end" font-size="14" font-weight="700">-0,56%</text>
+<rect x="807.417" y="176" width="2.583" height="18" fill="#00786b"/>
+<text x="801.4169220072613" y="190" text-anchor="end" font-size="14" font-weight="700">-0,12%</text>
+<rect x="810.000" y="215" width="26.867" height="18" fill="#bd4d24"/>
+<text x="842.8669488899386" y="229" text-anchor="start" font-size="14" font-weight="700">+1,22%</text>
+<rect x="810.000" y="254" width="61.895" height="18" fill="#bd4d24"/>
+<text x="877.895209439704" y="268" text-anchor="start" font-size="14" font-weight="700">+2,81%</text>
+<rect x="810.000" y="293" width="49.273" height="18" fill="#bd4d24"/>
+<text x="865.2733762130622" y="307" text-anchor="start" font-size="14" font-weight="700">+2,24%</text>
+<rect x="810.000" y="332" width="37.673" height="18" fill="#bd4d24"/>
+<text x="853.6727119571024" y="346" text-anchor="start" font-size="14" font-weight="700">+1,71%</text>
+<rect x="810.000" y="371" width="38.586" height="18" fill="#bd4d24"/>
+<text x="854.5862490434117" y="385" text-anchor="start" font-size="14" font-weight="700">+1,75%</text>
+<rect x="810.000" y="410" width="48.492" height="18" fill="#bd4d24"/>
+<text x="864.4922652486296" y="424" text-anchor="start" font-size="14" font-weight="700">+2,20%</text>
+</g></svg>

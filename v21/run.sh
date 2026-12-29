@@ -36,3 +36,4 @@ PY
 "$PYTHON" -B -m v21.control "$out/test"
 "$PYTHON" -B -m v21.evidence "$out"
 "$PYTHON" -B -m v21.report "$out/test"
+"$PYTHON" -B -m v21.chart "$out/test"
