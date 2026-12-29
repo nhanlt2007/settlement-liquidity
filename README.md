@@ -6,7 +6,9 @@ Trên 20 chuỗi mô phỏng, **33.760/33.760 cửa sổ** có dưới 5% ngày 
 
 [![Dashboard ngoại tuyến V13 ở mức nhiễu chuẩn. Cả 4.220 cửa sổ đạt ngưỡng, chi phí tăng 0,439 triệu đồng mỗi ngày.](assets/dashboard-v13.png)](v13/results/test/comparison.html)
 
-[Tải dashboard V13 để mở ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v13/results/test/comparison.html) · [Báo cáo V13](v13/README.md) · [Kiểm định mở rộng V14 từ ECON](v14/README.md)
+[Tải dashboard V13 để mở ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v13/results/test/comparison.html) · [Báo cáo V13](v13/README.md) · [V14 từ ECON](v14/README.md) · [V15 từ SAFE](v15/README.md)
+
+> **Cập nhật V15 trên 100 chuỗi mô phỏng mới.** Cả 168.800 cửa sổ đều dưới 5% ngày thiếu vốn, cao nhất 3,33%. Regret bình quân giảm 2,45% so với MSE gốc. Chi phí gần như ngang nhau, chênh khoảng −235 đồng/ngày. V15 đạt đủ ba tiêu chí ở 3/8 kịch bản. [Xem kết quả từng kịch bản](v15/README.md) · [Tải dashboard V15](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/main/v15/results/test/comparison.html)
 
 ## Luồng xử lý
 
