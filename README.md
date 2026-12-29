@@ -1,14 +1,34 @@
 # Đối soát có bằng chứng và dự phòng thanh khoản
 
 Hệ thống kiểm chứng điều khoản phí và đưa giao dịch thiếu chứng từ vào hàng chờ rà soát.<br>
-V21 dùng tối đa **12 đơn và 3 khoản chi báo trước** để chọn mức dự phòng bằng quy hoạch động.<br>
-Trên 300 chuỗi mô phỏng mới, **506.400/506.400 cửa sổ** có dưới 5% ngày thiếu vốn. MAE giảm 22,58%, regret giảm 2,01% và chi phí tăng 1,43% so với MSE gốc.
+V22 hiệu chỉnh xác suất thiếu vốn và chọn mức dự phòng với tối đa 12 đơn và 3 khoản chi báo trước.<br>
+Trên **640 chuỗi mô phỏng mới**, V22 giảm chi phí bảo vệ bình quân so với V21. Chi phí tổng vẫn cao hơn MSE gốc ở sáu kịch bản.
 
-[![Dashboard V21 ngoại tuyến với dự báo, quyết định và kết quả tám kịch bản](assets/dashboard-v21.png)](v21/README.md)
+[![Dashboard đợt xác nhận V22 và V22G](assets/dashboard-v22g.png)](v22/README.md)
+
+[**Báo cáo V22 và V22G**](v22/README.md) · [PDF 5 trang](v22/output/pdf/Bao-cao-V22.pdf) · [Dashboard đợt 1](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v22/v22/results/test/comparison.html) · [Dashboard đợt 2](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v22/v22/results/confirm/comparison.html)
+
+## Kết quả V22 trên hai mẫu độc lập
+
+| Đợt | Chính sách | MAE | Δ regret | Δ chi phí | Cửa sổ lỗi | Đạt cả ba |
+|---|---|---:|---:|---:|---:|---:|
+| 1 · 320 chuỗi | V22 | 4,100 | −1,23% | +1,15% | 5 / 540.160 | 1/8 |
+| 2 · 320 chuỗi khác | V22 | 4,109 | −1,64% | +1,00% | 0 / 540.160 | 2/8 |
+| 2 · cùng mẫu | V22G | 4,109 | −1,48% | +1,47% | 0 / 540.160 | 2/8 |
+
+Các cột Δ so với MSE gốc trên cùng mẫu. Ở đợt 1, hai ngày thiếu vốn cách nhau 25 ngày khiến năm cửa sổ nhiễu nhẹ vượt ngưỡng. Ở đợt 2, V22 và V22G đều có tối đa 3,33% ngày thiếu vốn trong từng cửa sổ. Chỉ mẫu sạch và nhiễu nhẹ đạt đồng thời cả ba tiêu chí.
+
+![Chi phí và regret của V22 so với MSE ở đợt đầu](v22/results/test/changes.svg)
+
+Từ thư mục gốc, dùng [môi trường dự án](requirements.txt) và thư mục kết quả mới.
+
+```sh
+PYTHON="$PWD/.venv/bin/python" sh v22/run.sh reruns/v22
+```
+
+## Mốc V21 trên mẫu cũ
 
 [**Báo cáo đồ án V21**](v21/README.md) · [Bản PDF](v21/output/pdf/Bao-cao-V21.pdf) · [Dashboard ngoại tuyến](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v21/v21/results/test/comparison.html) · [Công thức và chỉ số](v21/METRICS.md) · [Dữ liệu kiểm định](v21/results/test/summary.csv)
-
-## Kết quả V21
 
 | Phương pháp | MAE | RMSE | Regret | Chi phí mỗi ngày | Cửa sổ lỗi |
 |---|---:|---:|---:|---:|---:|
