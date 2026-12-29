@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V19 · Dự phòng thanh khoản</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#153441;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1140px;margin:auto;padding:22px}
+header{background:#103344;color:white}header>div{padding-block:30px}
+h1{font-size:clamp(25px,4vw,36px);margin:8px 0 10px;line-height:1.25;letter-spacing:-.035em}
+h2{font-size:18px;margin:0}p{margin:6px 0;color:#45616a}header p{color:#e1f6f5}
+small{display:block;font-size:12px;letter-spacing:.08em;font-weight:700;color:#a0e3d2}
+section,.cards>div{background:white;border:1px solid #d9e3e5;padding:18px;border-radius:14px}
+section{margin-top:16px}.flex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+strong{display:block;font-size:clamp(20px,2.3vw,28px);letter-spacing:-.04em;margin-top:3px}
+span,label{color:#47636c;font-size:14px}select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #c3d4d8;border-radius:7px;background:#fff;padding:6px 9px;max-width:100%}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scroll{overflow:auto}table{border-collapse:separate;border-spacing:3px;font-size:13px;width:100%;white-space:nowrap;text-align:right}
+th:first-child{text-align:left;position:sticky;left:0;background:white;padding-right:12px}
+td button{width:100%;border:1px solid transparent;min-width:76px;text-align:center}
+.ok{color:#006759}.bad{color:#a33417}button.ok{background:#def4eb}button.bad{background:#ffebe2}button.neutral{background:#f1f5f6}
+button[aria-pressed=true]{border-color:#153441;box-shadow:inset 0 0 0 1px #153441}
+canvas{display:block;width:100%;height:300px;cursor:crosshair;image-rendering:pixelated;margin:12px 0}
+i{display:inline-block;width:11px;height:11px;margin:0 5px 0 12px;border-radius:2px}
+#detail{background:#f1f6f7;padding:10px;border-radius:7px;font-weight:600}
+@media(max-width:720px){main,header>div{padding:14px}.cards{grid-template-columns:1fr 1fr}section,.cards>div{padding:12px}span,label,p{font-size:13px}}
+</style>
+<header><div><small>V19 &nbsp; / &nbsp; KIỂM ĐỊNH NGOẠI TUYẾN</small><h1>Chi phí kích hoạt bảo vệ</h1>
+<p id="overview"></p><p>200 chuỗi mô phỏng · 240 ngày mỗi chuỗi · 8 kịch bản · 12 đơn và 3 khoản chi báo trước</p></div></header>
+<main>
+<div class="flex"><h2 id="caption"></h2><label>Kịch bản <select id="scenario"></select></label><label>Phương pháp <select id="method"></select></label></div>
+<div class="cards" id="cards"></div>
+<section><div class="flex"><h2>So sánh với MSE gốc</h2><select id="measure" aria-label="Chỉ số">
+<option value="pass_all">Cả ba mục tiêu</option><option value="failed">Số cửa sổ lỗi</option>
+<option value="cost_change">Thay đổi chi phí</option><option value="regret_change">Thay đổi regret</option></select></div>
+<p>Chọn một ô để xem chi tiết. Đạt khi cả hai chỉ số giảm và mỗi cửa sổ có tối đa một ngày thiếu vốn.</p>
+<div class="scroll"><table id="matrix"></table></div>
+<p id="costs"></p></section>
+<section><h2 id="why"></h2><p id="interval"></p>
+<div id="stress" style="border-left:4px solid #329589;padding:6px 12px;background:#edf8f5;margin-top:10px"></div>
+<p>Phân tích sau kiểm định. Giữ mức cơ sở, giảm phần bổ sung theo bước 1% rồi làm tròn đến triệu gần nhất. Dừng ở lần thiếu lặp đầu tiên. HYBRID dùng BEST với dự báo MOMENT và giữ nguyên tham số.</p>
+</section>
+<section><div class="flex"><h2 id="maptitle"></h2><button id="first">Tìm cửa sổ lỗi đầu tiên</button></div>
+<p>Mỗi dòng là một chuỗi, từ seed 191001 đến 191200. Mỗi cột là một ngày bắt đầu, từ 0 đến 210.</p>
+<div><span id="legend"></span></div><canvas id="heat" width="211" height="200" aria-label="Số ngày thiếu trong từng cửa sổ 30 ngày" tabindex="0"></canvas>
+<div id="detail" aria-live="polite"></div><p>Di chuột, chạm hoặc dùng phím mũi tên trên bản đồ để xem từng cửa sổ. Các cửa sổ liền kề chồng lấn 29 ngày.</p></section>
+<p>Đơn vị chi phí là triệu đồng/ngày. Regret là phần chi phí vượt mức tối ưu khi biết trước nhu cầu, chia cho chi phí tối ưu với mẫu số tối thiểu 1. Dữ liệu mô phỏng, chưa kiểm chứng trong vận hành thực.</p>
+</main>
+<script>
+const {rows,windows:grids,cuts,paired}=__DATA__;
+const $=id=>document.getElementById(id), fmt=(v,n=0)=>Number(v).toLocaleString('vi-VN',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=v=>(v>0?'+':'')+fmt(v*100,2)+'%', names={clean:'Sạch',mild:'Nhẹ',standard:'Chuẩn',severe:'Nặng',shift:'Sốc',merchant:'Hủy cụm',outage:'Mất tin',joint:'Kết hợp'};
+const methods=rows.filter(r=>r.case==='pooled').map(r=>r.method), get=(m,c)=>rows.find(r=>r.case===c&&r.method===m);
+const total=get('V19','pooled'), passed=rows.filter(r=>r.method==='V19'&&+r.pass_all).length;
+$('overview').textContent='V19 đạt cả ba mục tiêu ở '+passed+'/8 kịch bản. Có '+fmt(total.failed)+' cửa sổ lỗi trên '+fmt(total.windows)+'. Regret '+pct(total.regret_change)+', chi phí '+pct(total.cost_change)+' so với MSE.';
+for(const [k,v] of Object.entries(names))$('scenario').add(new Option(v,k));
+for(const m of methods)$('method').add(new Option(m,m));
+let grid,x,y;
+function show(a,b){
+ x=Math.max(0,Math.min(210,a));y=Math.max(0,Math.min(199,b));
+ const v=+grid[y][x];
+ $('detail').textContent='Seed '+(191001+y)+' · Ngày '+x+'–'+(x+29)+' · '+v+'/30 ngày thiếu ('+fmt(v/30*100,2)+'%) · '+(v>1?'Vượt ngưỡng':'Đạt ngưỡng');
+}
+function first(){let i=grid.findIndex(s=>/[2-9]/.test(s));$('first').disabled=i<0;show(i<0?0:grid[i].search(/[2-9]/),Math.max(0,i))}
+function render(m,c){
+ $('scenario').value=c;$('method').value=m;
+ const r=get(m,c),k=$('measure').value;
+ $('caption').textContent=m+' · '+names[c];
+ $('cards').innerHTML=[['Regret',fmt(r.regret,4),pct(r.regret_change),r.regret_change],['Chi phí mỗi ngày',fmt(r.cost,3),pct(r.cost_change),r.cost_change],['Cửa sổ lỗi',fmt(r.failed),'trên '+fmt(r.windows),r.failed],['Tỷ lệ thiếu cao nhất',fmt(100*r.worst_rate,2)+'%','Ngưỡng < 5%',r.failed]].map(([label,v,sub,a])=>'<div><span>'+label+'</span><strong class="'+(a>0?'bad':'ok')+'">'+v+'</strong><span>'+sub+'</span></div>').join('');
+ $('costs').textContent=m+' · Dự phòng cơ sở '+fmt(r.base,3)+' + bảo vệ bổ sung '+fmt(r.extra,3)+' + phạt thiếu '+fmt(r.penalty,3)+' = '+fmt(r.cost,3)+' triệu đồng/ngày (làm tròn).';
+ $('why').textContent='V19 so với MSE · '+names[c];
+ const bounds=paired.filter(v=>v.case===c).map(v=>(v.metric==='cost'?'Chi phí (triệu/ngày)':'Regret')+' từ '+fmt(v.low,4)+' đến '+fmt(v.high,4));
+ $('interval').textContent='Khoảng 95% của chênh lệch trung bình theo 200 chuỗi. '+bounds.join(' · ')+'.';
+ const lines=['V19','HYBRID'].map(model=>{
+  const tests=cuts.filter(a=>a.case===c&&a.method===model),last=tests.at(-1),prev=tests.at(-2);
+  if(+last.paths_with_repeat===0)return model+' vẫn an toàn khi bỏ phần bổ sung.';
+  if(!prev)return model+' đã có cửa sổ lỗi trước khi giảm.';
+  return model+' · Giảm '+prev.cut+'% vẫn qua mọi cửa sổ, chênh lệch chi phí '+fmt(prev.cost_delta,3)+' triệu/ngày so với MSE. Giảm '+last.cut+'% gây thiếu lặp trên '+last.paths_with_repeat+'/200 chuỗi.';
+ });
+ $('stress').innerText=lines.join('\n');
+ const table=$('matrix');table.replaceChildren();
+ table.insertRow().innerHTML='<th>Phương pháp</th>'+Object.values(names).map(s=>'<th>'+s+'</th>').join('');
+ for(const model of methods){
+   const tr=table.insertRow();tr.innerHTML='<th>'+model+'</th>';
+   for(const key of Object.keys(names)){
+     const d=get(model,key), b=document.createElement('button'), ref=model==='MSE'&&k!=='failed', good=k==='pass_all'?+d[k]:k==='failed'?!+d[k]:+d[k]<0;
+     b.textContent=ref?'Mốc':k==='pass_all'?(good?'Đạt':+d.failed?'Lỗi cửa sổ':(+d.cost_change>=0&&+d.regret_change>=0)?'Cả hai ↑':+d.cost_change>=0?'Chi phí ↑':'Regret ↑'):k==='failed'?fmt(d[k]):pct(d[k]);
+     b.className=ref?'neutral':good?'ok':'bad'; b.setAttribute('aria-pressed',String(model===m&&key===c));
+     b.setAttribute('aria-label',model+' '+names[key]+' '+b.textContent);
+     b.onclick=()=>render(model,key);tr.insertCell().append(b);
+   }
+ }
+ $('maptitle').textContent='Cửa sổ 30 ngày · '+m+' / '+names[c];
+ grid=grids[m+'_'+c];const ctx=$('heat').getContext('2d'),colors=['#e8eff1','#329589','#db4d22'];
+ grid.forEach((s,i)=>[...s].forEach((v,j)=>{ctx.fillStyle=colors[Math.min(2,+v)];ctx.fillRect(j,i,1,1)}));
+ $('legend').innerHTML=['0 ngày','1 ngày','Từ 2 ngày'].map((s,i)=>'<i style="background:'+colors[i]+'"></i>'+s).join('');
+ first();
+}
+$('heat').onpointermove=$('heat').onpointerdown=e=>show(Math.floor(e.offsetX*211/e.target.clientWidth),Math.floor(e.offsetY*200/e.target.clientHeight));
+$('heat').onkeydown=e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();show(x+a[0],y+a[1])}};
+$('first').onclick=first;
+for(const k of ['scenario','method','measure'])$(k).onchange=()=>render($('method').value,$('scenario').value);
+render('V19','clean');
+</script></html>

@@ -34,4 +34,5 @@ PY
 "$PYTHON" -B -m v19.validate "$out/inputs" "$out/test"
 "$PYTHON" -B -m v19.audit "$out/test"
 "$PYTHON" -B -m v19.recheck "$out/test"
+"$PYTHON" -B -m v19.sensitivity "$out/test"
 "$PYTHON" -B -m v19.report "$out/test"
