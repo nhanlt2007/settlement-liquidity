@@ -81,3 +81,17 @@ class TestConditionalCuts(unittest.TestCase):
         q,n = replay(y,np.zeros(61,int),np.ones(61,int),np.full(61,2))
         np.testing.assert_array_equal(n[[1,24,25,29,30,58,59]],[29,6,5,1,29,1,0])
         np.testing.assert_array_equal(q[[24,25,29,30,58,59]],[1,2,2,1,2,0])
+
+    def test_hindsight_bound_against_exhaustive_cuts(self):
+        from v20.bound import limits
+        rng = np.random.default_rng(20)
+        low = rng.integers(0,50,1000)
+        q = low+rng.integers(0,16,1000)
+        y = rng.random(1000)*q
+        cells = rng.integers(0,108,len(q))
+        actual = limits(y,low,q,cells)
+        for k in range(108):
+            keep = cells==k
+            possible = [d for d in range(101) if np.all(
+                low[keep]+np.floor(.5+(q[keep]-low[keep])*(100-d)/100)>=y[keep])]
+            self.assertEqual(actual[k],max(possible))

@@ -39,3 +39,5 @@ PY
 "$PYTHON" -B -m v20.recheck "$out/confirm"
 "$PYTHON" -B -m v20.report "$out/test"
 "$PYTHON" -B -m v20.report "$out/confirm"
+"$PYTHON" -B -m v20.bound "$out/test"
+"$PYTHON" -B -m v20.bound "$out/confirm"
