@@ -28,7 +28,7 @@ svg{display:block;width:100%;min-width:650px} .tip{color:#526777;font-size:13px}
 @media print{section{break-inside:avoid}main{padding:0}header{print-color-adjust:exact}}
 </style>
 <header><div><small>__MAIN__ &nbsp; / &nbsp; KIỂM ĐỊNH NGOẠI TUYẾN</small><h1>Hủy đơn theo cụm và chi phí bảo vệ</h1>
-<p id="overview"></p><p>400 chuỗi mô phỏng · 240 ngày mỗi chuỗi · 8 kịch bản · 12 đơn và 3 khoản chi báo trước</p></div></header>
+<p id="overview"></p><p>__COUNT__ chuỗi mô phỏng · 240 ngày mỗi chuỗi · 8 kịch bản · 12 đơn và 3 khoản chi báo trước</p></div></header>
 <main>
 <div class="flex"><h2 id="caption"></h2><label>Kịch bản <select id="scenario"></select></label><label>Phương pháp <select id="method"></select></label></div>
 <div class="cards" id="cards"></div>
@@ -42,7 +42,7 @@ svg{display:block;width:100%;min-width:650px} .tip{color:#526777;font-size:13px}
 <p>Chọn một ô để xem chi tiết. Đạt khi cả hai chỉ số giảm và mỗi cửa sổ có tối đa một ngày thiếu vốn.</p>
 <div class="scroll"><table id="matrix"></table></div>
 <p id="costs"></p></section>
-<section><h2>Kiểm định xác suất đuôi · __MAIN__ và MOMENT</h2>
+<section id="tailSection"><h2>Kiểm định xác suất đuôi · __MAIN__ và MOMENT</h2>
 <p id="tails"></p><div class="scroll"><table id="levels"></table></div>
 <p class="tip">Cùng mức vốn nguyên từ dự báo gốc ở mỗi ngưỡng. Số dự báo là tổng xác suất vượt vốn. Sai số tuyệt đối nhỏ hơn ở từng hàng được tô xanh. Các ngưỡng có thể cho cùng mức vốn nên không cộng số lần giữa các hàng.</p></section>
 <section><h2 id="why"></h2><p id="interval"></p>
@@ -50,10 +50,10 @@ svg{display:block;width:100%;min-width:650px} .tip{color:#526777;font-size:13px}
 <p class="tip">MAE, RMSE và độ lệch dùng dự báo điểm. ACI đo độ bao phủ của cận trên hiệu chuẩn. MOMENT và mô hình hỗn hợp không tạo cận ACI. Đuôi 5% là trung bình của 5% regret lớn nhất.</p></section>
 <section><div class="flex"><h2 id="maptitle"></h2><button id="first">Tìm cửa sổ lỗi đầu tiên</button></div>
 <p>Mỗi dòng là một chuỗi, từ seed __FIRST__ đến __LAST__. Mỗi cột là một ngày bắt đầu, từ 0 đến 210.</p>
-<div><span id="legend"></span></div><canvas id="heat" width="211" height="400" aria-label="Số ngày thiếu trong từng cửa sổ 30 ngày" tabindex="0"></canvas>
+<div><span id="legend"></span></div><canvas id="heat" width="211" height="__COUNT__" aria-label="Số ngày thiếu trong từng cửa sổ 30 ngày" tabindex="0"></canvas>
 <div id="detail" aria-live="polite"></div><p>Di chuột, chạm hoặc dùng phím mũi tên trên bản đồ để xem từng cửa sổ. Các cửa sổ liền kề chồng lấn 29 ngày.</p></section>
 <p>Đơn vị chi phí là triệu đồng/ngày. Regret là phần chi phí vượt mức tối ưu khi biết trước nhu cầu, chia cho chi phí tối ưu với mẫu số tối thiểu 1. Dữ liệu mô phỏng, chưa kiểm chứng trong vận hành thực.</p>
-<section><div class="flex"><h2>Đối soát · 5 seed đầu của đợt V23</h2><label>Chứng từ <select id="noise"></select></label></div>
+<section><div class="flex"><h2>Đối soát · 5 seed đầu đợt một (231001–231005)</h2><label>Chứng từ <select id="noise"></select></label></div>
 <p id="recon"></p><div class="scroll" id="risk"></div>
 <div><i style="background:#008478"></i>Có cổng kiểm chứng<i style="background:#ce590d"></i>Bỏ cổng</div>
 <p class="tip">Trục ngang biểu diễn tỷ lệ nhận tự động theo điểm tin cậy. Trục dọc là tỷ lệ giao dịch lệch hoặc thiếu bằng chứng hợp lệ trong phần nhận. Biểu đồ lấy mẫu, AURC tính trên toàn bộ nhóm đồng điểm.</p></section>
@@ -69,7 +69,7 @@ for(const [k,v] of Object.entries(names))$('scenario').add(new Option(v,k));
 for(const m of methods)$('method').add(new Option(m,m));
 let grid,x,y;
 function show(a,b){
- x=Math.max(0,Math.min(210,a));y=Math.max(0,Math.min(399,b));
+ x=Math.max(0,Math.min(210,a));y=Math.max(0,Math.min(__COUNT__-1,b));
  const v=+grid[y][x];
  $('detail').textContent='Seed '+(__FIRST__+y)+' · Ngày '+x+'–'+(x+29)+' · '+v+'/30 ngày thiếu ('+fmt(v/30*100,2)+'%) · '+(v>1?'Vượt ngưỡng':'Đạt ngưỡng');
 }
@@ -107,6 +107,7 @@ function render(m,c){
  $('caption').textContent=m+' · '+names[c];
  $('cards').innerHTML=[['Regret',fmt(r.regret,4),pct(r.regret_change),r.regret_change],['Chi phí mỗi ngày',fmt(r.cost,3),pct(r.cost_change),r.cost_change],['Cửa sổ lỗi',fmt(r.failed),'trên '+fmt(r.windows),r.failed],['Tỷ lệ thiếu cao nhất',fmt(100*r.worst_rate,2)+'%','Ngưỡng < 5%',r.failed]].map(([label,v,sub,a])=>'<div><span>'+label+'</span><strong class="'+(a>0?'bad':'ok')+'">'+v+'</strong><span>'+sub+'</span></div>').join('');
  $('costs').textContent=m+' · Dự phòng cơ sở '+fmt(r.base,3)+' + bảo vệ bổ sung '+fmt(r.extra,3)+' + phạt thiếu '+fmt(r.penalty,3)+' = '+fmt(r.cost,3)+' triệu đồng/ngày (làm tròn).';
+ $('tailSection').hidden=!tails.length;
  const level=$('levels');level.replaceChildren();
  level.insertRow().innerHTML='<th>Ngưỡng</th><th>Vượt thực tế</th><th>Dự báo gốc</th><th>Dự báo __MAIN__</th><th>Brier gốc</th><th>Brier __MAIN__</th>';
  const forecasts=tails.filter(a=>a.case===c);
@@ -119,9 +120,9 @@ function render(m,c){
  $('tails').textContent=names[c]+' · Thay đổi trung bình trên 9 ngưỡng so với MOMENT · '+scores.filter(a=>a.case===c).map(a=>a.metric+' '+fmt(100*a.change,5)+'%').join(' · ')+'. Giá trị âm cho thấy sai số giảm.';
  $('why').textContent='__MAIN__ so với MSE · '+names[c];
  const bounds=paired.filter(v=>v.case===c&&['regret','cost'].includes(v.metric)).map(v=>(v.metric==='cost'?'Chi phí (triệu/ngày)':'Regret')+' từ '+fmt(v.low,4)+' đến '+fmt(v.high,4));
- $('interval').textContent='Khoảng 95% của chênh lệch trung bình theo 400 chuỗi. '+bounds.join(' · ')+'.';
- const v=get('__MAIN__',c),h=get('V22',c);
- $('stress').textContent='__MAIN__ so với V22 · Chênh lệch chi phí '+fmt(v.cost-h.cost,3)+' triệu/ngày · '+fmt(v.repeats)+' lần thiếu lặp.';
+ $('interval').textContent='Khoảng 95% của chênh lệch trung bình theo __COUNT__ chuỗi. '+bounds.join(' · ')+'.';
+ const v=get('__MAIN__',c),h=get('__REF__',c);
+ $('stress').textContent='__MAIN__ so với __REF__ · Chênh lệch chi phí '+fmt(v.cost-h.cost,3)+' triệu/ngày · '+fmt(v.repeats)+' lần thiếu lặp.';
  const reg=$('regime');reg.replaceChildren();
  reg.insertRow().innerHTML='<th>Phương pháp</th><th>MAE</th><th>RMSE</th><th>Độ lệch</th><th>p95 regret</th><th>Đuôi 5%</th><th>Đủ vốn</th><th>ACI</th>';
  for(const a of rows.filter(z=>z.case===c)){
@@ -148,7 +149,7 @@ function render(m,c){
  $('legend').innerHTML=['0 ngày','1 ngày','Từ 2 ngày'].map((s,i)=>'<i style="background:'+colors[i]+'"></i>'+s).join('');
  first();
 }
-$('heat').onpointermove=$('heat').onpointerdown=e=>show(Math.floor(e.offsetX*211/e.target.clientWidth),Math.floor(e.offsetY*400/e.target.clientHeight));
+$('heat').onpointermove=$('heat').onpointerdown=e=>show(Math.floor(e.offsetX*211/e.target.clientWidth),Math.floor(e.offsetY*__COUNT__/e.target.clientHeight));
 $('heat').onkeydown=e=>{const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();show(x+a[0],y+a[1])}};
 $('first').onclick=first;
 for(const k of ['scenario','method','measure'])$(k).onchange=()=>render($('method').value,$('scenario').value);

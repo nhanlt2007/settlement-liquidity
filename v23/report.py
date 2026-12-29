@@ -41,10 +41,13 @@ def build(out):
     paired = [r for r in records(out/'paired.csv') if r['reference']=='MSE']
     curves = records(out.parent/'risk_coverage.csv')
     evidence = records(out.parent/'reconciliation.csv')
-    data = json.dumps(dict(rows=rows,tails=records(out/'tails.csv'),scores=records(out/'scores.csv'),windows=windows,paired=paired,sample=sample,
+    first = meta['primary']=='V23'
+    data = json.dumps(dict(rows=rows,tails=records(out/'tails.csv') if first else [],
+                           scores=records(out/'scores.csv') if first else [],windows=windows,paired=paired,sample=sample,
                            curves=curves,evidence=evidence),separators=(',',':'),allow_nan=False)
     html = Path(__file__).with_name('dashboard.html').read_text()
     (out/'comparison.html').write_text(html.replace('__DATA__',data).replace('__MAIN__',meta['primary'])
+        .replace('__COUNT__',str(len(meta['seeds']))).replace('__REF__','V22' if first else 'V23')
         .replace('__FIRST__',str(start)).replace('__LAST__',str(meta['seeds'][-1])))
 
 

@@ -48,3 +48,4 @@ cmp "$out/direct.json" v23/results/direct.json
 "$PYTHON" -B -m v23.recheck "$out/confirm"
 "$PYTHON" -B -m v23.control "$out/confirm"
 "$PYTHON" -B -m v23.chart "$out/confirm"
+"$PYTHON" -B -m v23.report "$out/confirm"
