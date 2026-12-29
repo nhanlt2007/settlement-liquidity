@@ -1,14 +1,34 @@
 # Đối soát có bằng chứng và dự phòng thanh khoản
 
-Hệ thống kiểm chứng điều khoản phí và đưa giao dịch thiếu chứng từ vào hàng chờ rà soát.<br>
-V22 hiệu chỉnh xác suất thiếu vốn và chọn mức dự phòng với tối đa 12 đơn và 3 khoản chi báo trước.<br>
-Trên **640 chuỗi mô phỏng mới**, V22 giảm chi phí bảo vệ bình quân so với V21. Chi phí tổng vẫn cao hơn MSE gốc ở sáu kịch bản.
+Hệ thống kiểm chứng điều khoản phí và chuyển giao dịch thiếu chứng từ sang rà soát.<br>
+V23 dự báo rủi ro hủy đơn theo cụm và biến động khoản chi từ tối đa 12 đơn và 3 khoản chi báo trước.<br>
+Trên **600 chuỗi mô phỏng mới**, chỉ kịch bản sạch và nhiễu nhẹ đồng thời giảm regret, giảm chi phí và giữ dưới 5% ngày thiếu vốn trong mọi cửa sổ 30 ngày.
 
-[![Dashboard đợt xác nhận V22 và V22G](assets/dashboard-v22g.png)](v22/README.md)
+[![Dashboard ngoại tuyến V23](assets/dashboard-v23.png)](v23/README.md)
+
+[**Báo cáo V23 và V23G**](v23/README.md) · [PDF 5 trang](v23/output/pdf/Bao-cao-V23.pdf) · [Dashboard đợt 1](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v23/v23/results/test/comparison.html) · [Dashboard đợt 2](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v23/v23/results/confirm/comparison.html)
+
+## Kết quả V23 trên hai mẫu độc lập
+
+| Mẫu | Chính sách | MAE | Chi phí/ngày | Δ regret | Δ chi phí | Cửa sổ lỗi | Đạt cả ba |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 400 chuỗi | V23 | 4,113 | 33,171 | −1,01% | +1,46% | 54 / 675.200 | 2/8 |
+| 200 chuỗi mới | V23 | 4,109 | 33,048 | −1,63% | +1,42% | 0 / 337.600 | 2/8 |
+| Cùng 200 chuỗi | V23G | 4,109 | 33,104 | −0,91% | +1,59% | 0 / 337.600 | 2/8 |
+
+MAE và chi phí tính bằng triệu đồng, Δ so với MSE gốc cùng mẫu. Đợt đầu có hai lần thiếu cách nhau 12 ngày trên cùng một chuỗi trong ba kịch bản. Đợt hai, cả V23 và V23G có tối đa 1/30 ngày thiếu (3,33%) ở từng cửa sổ. V23G tốn thêm khoảng 55.592 đồng/ngày so với V23.
+
+![Regret và chi phí V23 trên 400 chuỗi](v23/results/test/changes.svg)
+
+Chạy lại hai đợt từ thư mục gốc với [môi trường dự án](requirements.txt) và thư mục kết quả mới.
+
+```sh
+PYTHON="$PWD/.venv/bin/python" sh v23/run.sh reruns/v23
+```
+
+## Mốc V22 trên mẫu cũ
 
 [**Báo cáo V22 và V22G**](v22/README.md) · [PDF 5 trang](v22/output/pdf/Bao-cao-V22.pdf) · [Dashboard đợt 1](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v22/v22/results/test/comparison.html) · [Dashboard đợt 2](https://raw.githubusercontent.com/nhanlt2007/settlement-liquidity/study-v22/v22/results/confirm/comparison.html)
-
-## Kết quả V22 trên hai mẫu độc lập
 
 | Đợt | Chính sách | MAE | Δ regret | Δ chi phí | Cửa sổ lỗi | Đạt cả ba |
 |---|---|---:|---:|---:|---:|---:|
