@@ -1,12 +1,12 @@
 # Checklist trước khi trình chiếu và bàn giao
 
-[Kịch bản ba phút](DEMO.md) · [Phản biện](DEFENSE_QA.md) · [Môi trường và nghiệm thu gốc](REPRODUCE.md)
+[PowerPoint bảo vệ](Bao-ve-do-an.pptx) · [Kịch bản ba phút](DEMO.md) · [Phản biện](DEFENSE_QA.md) · [Môi trường và nghiệm thu gốc](REPRODUCE.md)
 
 Chạy từ thư mục gốc trong bản sao Git đầy đủ có các thẻ và môi trường Python đã kích hoạt. Chỉ dùng dữ liệu mẫu. Thực hiện phần kiểm tra trước khi chia sẻ màn hình. **Dừng nếu lệnh trả lỗi hoặc kết quả khác kỳ vọng.**
 
 ## Trước buổi bảo vệ
 
-- [ ] Xác nhận nhánh, commit nguồn và các mốc khóa. Đoạn sau chạy trong shell con và không thay đổi Git. Chỉ cho phép ba tài liệu bàn giao khác bản `7741b9b`.
+- [ ] Xác nhận nhánh, commit nguồn và các mốc khóa. Đoạn sau chạy trong shell con và không thay đổi Git. Chỉ cho phép ba tài liệu Markdown và bản PowerPoint khác bản `7741b9b`.
 
 ```sh
 (
@@ -18,7 +18,8 @@ Chạy từ thư mục gốc trong bản sao Git đầy đủ có các thẻ và
   git diff --exit-code 7741b9b HEAD -- . \
     ':(exclude)roadmap/year3_release/DEMO.md' \
     ':(exclude)roadmap/year3_release/DEFENSE_QA.md' \
-    ':(exclude)roadmap/year3_release/PREFLIGHT.md'
+    ':(exclude)roadmap/year3_release/PREFLIGHT.md' \
+    ':(exclude)roadmap/year3_release/Bao-ve-do-an.pptx'
   git diff --check 7741b9b HEAD
   python -m roadmap.locks
 )
@@ -40,6 +41,8 @@ python -m roadmap.year3_release.demo --mode mock
 ```
 
 ## Khi kết nối máy chiếu
+
+- [ ] Mở PowerPoint ở chế độ xem của diễn giả để đọc lời thuyết trình và nguồn trong ghi chú. Chỉ chiếu trang trình bày cho hội đồng. Chuyển sang demo ở slide 4, kết luận ở slide 14 và dùng slide 15–17 khi phản biện.
 
 - [ ] Chỉ chia sẻ cửa sổ cần thiết. Ẩn thông báo, lịch sử lệnh, tên người dùng và đường dẫn cá nhân trên prompt, thanh tiêu đề và thanh địa chỉ. Đóng tệp môi trường, log, tab tài khoản và mọi hồ sơ ngoài hai mẫu công khai. Không bật remote.
 - [ ] Mở [mẫu lỗi](../../packaging/preaudit_spo/samples/dirty.json), [mẫu sạch](../../packaging/preaudit_spo/samples/clean.json), `reruns/ticket_mock/ticket.html`, [TABLES.md](TABLES.md) ở bảng chung và [OPERATIONS.md](OPERATIONS.md) ở phần ngắt và khôi phục. Giữ [phụ lục âm](../../packaging/preaudit_spo/NEGATIVE_ABLATION.md) để trả lời câu hỏi về chi phí.
