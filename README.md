@@ -1,5 +1,11 @@
 # Đối soát có bằng chứng và dự phòng thanh khoản
 
+**[Nhánh lộ trình ba năm](roadmap/README.md)** · [Bản thảo](roadmap/year3_release/PAPER.md) · [Bảng và biểu đồ](roadmap/year3_release/TABLES.md) · [Demo ngoại tuyến](roadmap/year3_release/DEMO.md) · [Nghiệm thu](roadmap/year3_release/REPRODUCE.md)
+
+V24 LEAN là mốc đối chứng cho chạy song song. Trên 400 chuỗi kiểm định chung có 0/675.200 cửa sổ vi phạm và chỉ 1/8 kịch bản đạt cả ba mục tiêu. Nhánh này bổ sung công cụ kiểm toán và thử nghiệm, giữ nguyên các nghiên cứu đã khóa.
+
+## Kết luận nghiên cứu đã khóa
+
 **Kết thúc dự án tại V25.** Hệ thống kiểm tra chứng từ và chọn dự phòng từ tối đa 12 đơn và 3 khoản chi báo trước.<br>
 Trên 400 chuỗi mô phỏng mới, V25 đạt ngưỡng an toàn trong **675.200/675.200 cửa sổ**. So với MSE gốc, regret giảm 1,02% nhưng chi phí tăng 1,74%.<br>
 Chỉ kịch bản sạch đạt cả ba mục tiêu. Chi phí ở nhiễu nặng tăng 3,18%, kích hoạt điều kiện dừng.

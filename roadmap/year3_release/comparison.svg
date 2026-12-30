@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="491" viewBox="0 0 900 491" role="img">
+<title>Kinh tế và rủi ro trên 400 chuỗi</title><rect width="100%" height="100%" fill="#f5f8fb"/>
+<g font-family="Arial,sans-serif" fill="#18324b">
+<text x="23" y="32" font-size="22">Kinh tế và rủi ro trên 400 chuỗi</text>
+<text x="23" y="57" font-size="14">Chênh lệch so với MSE gốc · Số cửa sổ vi phạm dưới tên từng phương pháp</text>
+<text x="207" y="90" font-size="15">Δ regret</text>
+<path d="M255 100V479" stroke="#778da3"/>
+<text x="23" y="119" font-size="16">MSE</text>
+<text x="23" y="139" font-size="13">232717 / 675200 lỗi</text>
+<rect x="255.00" y="106" width="0.00" height="16" fill="#a24421"/>
+<text x="262.0" y="119" font-size="14">+0.00%</text>
+<text x="23" y="180" font-size="16">V23</text>
+<text x="23" y="200" font-size="13">0 / 675200 lỗi</text>
+<rect x="249.65" y="167" width="5.35" height="16" fill="#007565"/>
+<text x="262" y="180" font-size="14">-1.16%</text>
+<text x="23" y="241" font-size="16">V24_LEAN</text>
+<text x="23" y="261" font-size="13">0 / 675200 lỗi</text>
+<rect x="244.80" y="228" width="10.20" height="16" fill="#007565"/>
+<text x="262" y="241" font-size="14">-2.22%</text>
+<text x="23" y="302" font-size="16">V25</text>
+<text x="23" y="322" font-size="13">0 / 675200 lỗi</text>
+<rect x="250.31" y="289" width="4.69" height="16" fill="#007565"/>
+<text x="262" y="302" font-size="14">-1.02%</text>
+<text x="23" y="363" font-size="16">Fixed35</text>
+<text x="23" y="383" font-size="13">90739 / 675200 lỗi</text>
+<rect x="255.00" y="350" width="185.99" height="16" fill="#a24421"/>
+<text x="447.9897189359817" y="363" font-size="14">+40.43%</text>
+<text x="23" y="424" font-size="16">StaticVaR95</text>
+<text x="23" y="444" font-size="13">193440 / 675200 lỗi</text>
+<rect x="255.00" y="411" width="135.57" height="16" fill="#a24421"/>
+<text x="397.5717508886861" y="424" font-size="14">+29.47%</text>
+<text x="537" y="90" font-size="15">Δ chi phí</text>
+<path d="M585 100V479" stroke="#778da3"/>
+<rect x="585.00" y="106" width="0.00" height="16" fill="#a24421"/>
+<text x="592.0" y="119" font-size="14">+0.00%</text>
+<rect x="585.00" y="167" width="36.06" height="16" fill="#a24421"/>
+<text x="628.0560008495412" y="180" font-size="14">+1.72%</text>
+<rect x="585.00" y="228" width="33.39" height="16" fill="#a24421"/>
+<text x="625.3894440122662" y="241" font-size="14">+1.59%</text>
+<rect x="585.00" y="289" width="36.55" height="16" fill="#a24421"/>
+<text x="628.54645032691" y="302" font-size="14">+1.74%</text>
+<rect x="585.00" y="350" width="183.50" height="16" fill="#a24421"/>
+<text x="775.5018289434202" y="363" font-size="14">+8.74%</text>
+<rect x="585.00" y="411" width="97.31" height="16" fill="#a24421"/>
+<text x="689.3099600982979" y="424" font-size="14">+4.63%</text>
+</g></svg>

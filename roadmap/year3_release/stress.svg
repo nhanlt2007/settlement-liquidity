@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="369" viewBox="0 0 900 369" role="img">
+<title>V24 LEAN khi thay đổi điều kiện</title><rect width="100%" height="100%" fill="#f5f8fb"/>
+<g font-family="Arial,sans-serif" fill="#18324b">
+<text x="23" y="32" font-size="22">V24 LEAN khi thay đổi điều kiện</text>
+<text x="23" y="57" font-size="14">Tám chuỗi · Thay đổi tương đối so với shift gốc · Mỗi trục có tỷ lệ riêng</text>
+<text x="207" y="90" font-size="15">Δ regret</text>
+<path d="M255 100V357" stroke="#778da3"/>
+<text x="23" y="119" font-size="16">Gốc</text>
+<text x="23" y="139" font-size="13">0/1688 lỗi</text>
+<rect x="255.00" y="106" width="0.00" height="16" fill="#a24421"/>
+<text x="262.0" y="119" font-size="14">+0.00%</text>
+<text x="23" y="180" font-size="16">Đảo đợt sốc</text>
+<text x="23" y="200" font-size="13">0/1688 lỗi</text>
+<rect x="255.00" y="167" width="9.86" height="16" fill="#a24421"/>
+<text x="271.8588368379319" y="180" font-size="14">+4.81%</text>
+<text x="23" y="241" font-size="16">Trễ 60 phút</text>
+<text x="23" y="261" font-size="13">0/1688 lỗi</text>
+<rect x="255.00" y="228" width="37.98" height="16" fill="#a24421"/>
+<text x="299.9757365813451" y="241" font-size="14">+18.52%</text>
+<text x="23" y="302" font-size="16">Trôi chậm</text>
+<text x="23" y="322" font-size="13">0/1688 lỗi</text>
+<rect x="209.54" y="289" width="45.46" height="16" fill="#007565"/>
+<text x="262" y="302" font-size="14">-22.18%</text>
+<text x="537" y="90" font-size="15">Δ chi phí</text>
+<path d="M585 100V357" stroke="#778da3"/>
+<rect x="585.00" y="106" width="0.00" height="16" fill="#a24421"/>
+<text x="592.0" y="119" font-size="14">+0.00%</text>
+<rect x="585.00" y="167" width="45.21" height="16" fill="#a24421"/>
+<text x="637.2064125970176" y="180" font-size="14">+1.74%</text>
+<rect x="585.00" y="228" width="165.42" height="16" fill="#a24421"/>
+<text x="757.4178579665901" y="241" font-size="14">+6.36%</text>
+<rect x="585.00" y="289" width="172.99" height="16" fill="#a24421"/>
+<text x="764.9923738052103" y="302" font-size="14">+6.65%</text>
+</g></svg>

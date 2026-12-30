@@ -1,0 +1,36 @@
+{
+  "evidence": "DEMO-001",
+  "asof": "2025-04-25T08:00:00Z",
+  "fee_bps": 125,
+  "settled_vnd": 1185000,
+  "limit_vnd": 65000000,
+  "bookings": [
+    {
+      "vnd": 520000,
+      "confirmed_at": "2025-04-25T07:00:00Z",
+      "status": "confirmed"
+    },
+    {
+      "vnd": 680000,
+      "confirmed_at": "2025-04-25T07:01:00Z",
+      "status": "confirmed"
+    }
+  ],
+  "outlays": [
+    {
+      "vnd": 18200000,
+      "confirmed_at": "2025-04-25T07:00:00Z",
+      "status": "confirmed"
+    },
+    {
+      "vnd": 21100000,
+      "confirmed_at": "2025-04-25T07:01:00Z",
+      "status": "confirmed"
+    },
+    {
+      "vnd": 19900000,
+      "confirmed_at": "2025-04-25T07:02:00Z",
+      "status": "confirmed"
+    }
+  ]
+}
